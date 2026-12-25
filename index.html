@@ -415,7 +415,7 @@ body.modal-open{overflow:hidden}
   <!-- HOME -->
   <section id="screen-home">
     <div class="title"><h1>宇嶸麥塊學習大冒險連結版</h1><div class="en">BLOCK LEARNING ADVENTURE</div>
-      <div><span class="ver-badge">⭐ 12/25 全科融合冒險・小三九科一場 23 題・🏫 學校顏色＋進階教材並行・🗣️ 本土台語聽發音・會記住進度</span></div></div>
+      <div><span class="ver-badge" id="verBadge">⭐ 全科融合冒險・小三九科一場 23 題・🏫 學校顏色＋進階教材並行・🗣️ 本土台語聽發音・會記住進度</span></div></div>
     <p class="subtitle">不用選科目，按下去就開始：國語、英文、數學、自然、社會、健康體育、藝術、綜合活動、本土語文（台語），九科交錯出題，一起挖鑽石升級！</p>
     <div class="scene">
       <div class="hero" id="heroHome"><canvas id="heroCanvas" width="12" height="16"></canvas><span class="pick">⛏️</span></div>
@@ -426,7 +426,7 @@ body.modal-open{overflow:hidden}
     <div class="unsent hidden" id="unsentCard" role="alert">
       <h2>📣 上次成績還沒傳！</h2>
       <p id="unsentSummary"></p>
-      <p>按綠色大按鈕會直接跳到 LINE，選爸爸按傳送就好；完整備份碼會同時自動複製，傳完短訊後在同一個聊天室貼上再傳一次。真的傳好後，再按下面「我已經傳給爸爸了」，提醒才會消失喔！</p>
+      <p>按綠色大按鈕會直接跳到 LINE，選爸爸按傳送就好，一次完成。真的傳好後，再按下面「我已經傳給爸爸了」，提醒才會消失喔！</p>
       <button class="sharebtn" id="shareUnsentBtn">📤 補傳上次成績給爸爸</button>
       <div class="share-alt">
         <a id="lineUnsentLink" href="https://line.me/R/share?text=" target="_blank" rel="noopener">💬 用 LINE 補傳成績</a>
@@ -442,7 +442,7 @@ body.modal-open{overflow:hidden}
       <p id="dateLockBody"></p>
       <p class="dl-dates" id="dateLockDates"></p>
     </div>
-    <div class="storage-warn hidden" id="storageWarn" role="alert">⚠️ 這台裝置目前無法儲存進度！玩完一定要按「傳成績給爸爸」，按綠色大按鈕跳 LINE 傳短版成績，再把自動複製的<b>完整備份碼</b>貼上傳給爸爸留著，不要直接關掉喔。</div>
+    <div class="storage-warn hidden" id="storageWarn" role="alert">⚠️ 這台裝置目前無法儲存進度！玩完一定要按「傳成績給爸爸」，按綠色大按鈕跳 LINE，選爸爸按傳送就好，一次完成，不要直接關掉喔。</div>
     <button class="adventure-btn" id="startAdventureBtn">⛏️ 開始冒險<span class="sub">國5・英5・數5・自然2・社會2・健體1・藝術1・綜合1・本土台語1・共 23 題・先學英文新單字</span></button>
     <button class="practice-btn hidden" id="practiceBtn">🌱 練習模式<span class="sub">再玩一次 23 題・不計分・不累積綠寶石和場數，開心練習就好</span></button>
     <button class="soundtest" id="soundTestBtn">🔊 試聽英文聲音<span class="sub">點下去會慢慢唸 Hello，確認 iPad 有聲音再開始冒險；聽不到請檢查音量和靜音（旁邊開關或控制中心）</span></button>
@@ -460,14 +460,14 @@ body.modal-open{overflow:hidden}
       </div>
       <div class="share-status" id="homeShareStatus" aria-live="polite"></div>
       <button class="restorebtn" id="restoreBtn">🛟 還原進度（進度不見時，貼上爸爸留的備份碼）</button>
-      <div class="home-hint">📱 <b>小提醒：直接點爸爸傳的連結打開，按「開始冒險」就能玩今天的冒險</b>，不用貼任何東西。你的進度就存在遊戲裡面，打開會自動接上來；這一場只能在爸爸傳的那一天玩；過期的冒險不能玩，點爸爸今天傳的新連結就能玩今天的冒險。每次按「傳成績給爸爸」會直接跳 LINE 傳短版成績，<b>完整備份碼</b>同時自動複製，貼上再傳一次給爸爸留著，進度不見時按上面「還原進度」貼回來也能救回。</div>
+      <div class="home-hint">📱 <b>小提醒：直接點爸爸傳的連結打開，按「開始冒險」就能玩今天的冒險</b>，不用貼任何東西。你的進度就存在遊戲裡面，打開會自動接上來；每天一場計分冒險，玩完同日可以練習，隔天打開同一個連結就會自動換新的一場。每次按「傳成績給爸爸」會直接跳 LINE，選爸爸按傳送就好，一次完成。</div>
       <details class="device-sync">
         <summary>🔄 換裝置同步（進度碼／QR，換手機／平板才需要）</summary>
         <div class="syncbtns">
           <button class="syncbtn sync-gen" id="syncGenBtn">🔄 產生進度碼</button>
           <button class="syncbtn sync-imp" id="syncImpBtn">📥 貼上進度碼同步</button>
         </div>
-        <div class="sync-hint">換手機／平板玩時，用進度碼或 QR Code 就能把進度帶過去：這台產生、另一台掃 QR 或貼上，兩邊進度會合併（取較高的，不會被覆蓋）。不用登入帳號。平常傳成績不用這個，按上面綠色大按鈕直接跳 LINE 就好，完整備份碼會自動複製，貼上再傳一次。</div>
+        <div class="sync-hint">換手機／平板玩時，用進度碼或 QR Code 就能把進度帶過去：這台產生、另一台掃 QR 或貼上，兩邊進度會合併（取較高的，不會被覆蓋）。不用登入帳號。平常傳成績不用這個，按上面綠色大按鈕直接跳 LINE 就好，一次完成。</div>
       </details>
     </div>
 
@@ -528,8 +528,8 @@ body.modal-open{overflow:hidden}
     <div class="levels" id="levelsMath"></div>
     </details>
     
-    <div class="photo-note small">📤 玩完一場冒險，按結算畫面的綠色大按鈕「傳成績給爸爸」，直接跳到 LINE，選爸爸按傳送就好，不用截圖！完整備份碼會同時自動複製，傳完短訊後貼上再傳一次給爸爸留著；爸爸明天會傳新連結，點新連結打開，進度會自動接上來；這一場過了今天就不能玩囉。進度不見時在首頁按「還原進度」貼回來也能救回。</div>
-    <details class="note parent-note"><summary>👨‍👩‍👦 給家長的話（點開看）</summary>這是麥塊<b>風格</b>的網頁學習遊戲，不是真正的 Minecraft，也不能和其他玩家連線。主玩法是<b>全科融合冒險</b>：依小三課程九科一起練習，國英數教材再往進階加深，首頁按「開始冒險」直接玩，不用選科目，先教 4 個英文單字（<b>🏫 學校進度主題目前是🎨 顏色</b>：red、blue、yellow、green、orange、purple、pink、brown、black、white、gray，教學優先教 2 個顏色單字；另外 2 個是單字寶庫分級推進的新單字：基礎字彙→核心字彙→進階字彙，本版字庫 613 字已涵蓋國小核心 600 字，後續再往 1200 字進階字彙累積），再連續答 <b>23 題（國語 5、英文 5、數學 5、自然 2、社會 2、健康體育 1、藝術 1、綜合活動 1、本土語文 1，交錯出題）</b>，題目卡會標示科目。英文 5 題含聽 1（學校顏色／動物食物單字／聽句子輪替，不只顏色）、說 1（跟讀句子或看圖說英文，自我練習、不錄音不評分，唸過的說題會記錄、隔天不重覆）、讀 2、寫 1（按提示後答對不算第一次答對、會進複習佇列，不會直接征服）（遊戲內大方塊鍵盤打字，<b>發音已放慢：一般約 0.55 倍速整句唸、烏龜鈕超慢速也整句慢慢唸（分段停頓、不逐字母拼念，單字直接念單字、教學卡點單字念單字＋例句整句），聽感明顯比一般慢很多，可重播</b>），其中<b>每場至少 2 題是學校顏色主題</b>（聽顏色、看顏色打單字、What color is it? It's red. 句型輪替），其餘維持進階教材（看英文選中文／閱讀長度跟已學單字走：已學不到 40 字先讀 20–35 字短文，40–119 字約 43 字，120 字以上才讀較長短文抓主旨與細節／文法句型，文法含現在進行式、過去式入門、介系詞、疑問句、比較級），<b>學校進度與進階教材兩條線並行</b>；學校換主題時遊戲會跟著換（首頁「我的進度」會顯示目前學校主題）；國語含長篇閱讀抓主旨與推論、成語與詞彙、字音字形、量詞修辭，寓言故事用白話講、不考文言字義，階梯第 3 階新增近義成語、多音字雙讀音、連接詞與量詞正確用法；數學含兩步驟應用題、分數小數入門、圖形與角度、邏輯推理，併式與括號依小三進度移到階梯第 3 階才出現，應用題第 3 階新增排隊、間隔與年齡差；作答時不顯示計時器，能量格從 0 開始只會累積、不會扣，成績訊息以完成與進步為主、分數放在後面；國英數都有難度階梯（基礎→進階→挑戰），連續答得穩才慢慢加難，連續答錯會自動回到基礎題，不跳級；自然（植物動物、磁鐵、空氣與水、太陽月亮）、社會（家庭學校社區、節慶、交通安全）、健康體育（保健飲食、運動安全）、藝術（顏色、音樂節奏、美勞）、綜合活動（生活自理、禮貌、安全、環保）、本土語文（<b>固定選台語，不出其他本土語言</b>：台語生活詞彙，<b>先聽台語發音再選答案</b>，發音按鈕可重播、烏龜鈕慢速重播，附台羅拼音與中文意思，台語漢字和中文同字的詞（水、雨、狗、花、山等）只出聽發音選意思、不出「用台語怎麼說」避免破梗；裝置若有台語／閩南語語音會優先用該語音唸；<b>沒有台語語音時絕不用國語硬唸台語</b>，也會把無效的台語發音按鈕藏起來、只留請爸爸唸的提示，畫面會明說「這台裝置沒有台語語音，請爸爸唸給你聽」並標台羅拼音，題幹的台語漢字與台羅在作答前先遮住、作答後才顯示，避免破梗）依小三程度輪流出題，幾場下來全科都練到、題目不重複轟炸。答錯都有溫和的第二次機會，作答狀態會即時存好，玩到一半重整接回同一題的第二次機會、不能重整洗分，<b>錯題會自動混入下一場冒險複習，答對兩次就畢業</b>；<b>出過且第一次就答對的題目永遠不會再出現</b>（同一題換選項順序也算同一題；數學換數字、國語換句子、自然社會換情境都算新題；英文同一單字聽、讀、寫、說各出一次，之後避開，顏色主題也一樣），只有答錯的題目可以回來複習。題庫出完時遊戲會自動生成新題（數學換數字、國語換句子、自然社會換情境、英文顏色換句型），不會拿答對過的題目湊數；練習模式同樣不重覆已答對的題目、錯題可以再練。不重覆紀錄從這一版開始記，之前答對的少數題目可能再出現一次，答對後就永遠不再出現；結算一頁先顯示完成與進步、<b>九科各自成績</b>，總分放在後面，傳成績給爸爸的訊息也包含各科成績；國英數答得穩（以<b>第一次就答對</b>判斷：英文計分題至少 3/4、國語或數學至少 4/5，第二次猜對不算升級）就往該科下一關前進，其他科目累積答對數會記在進度裡。原本的英文 9 關、國語 8 關、數學 8 關收在首頁下方「自己選關」裡，想單練一科再點開（英文單練每關 12 題：聽 3、說 2、讀 4、寫 3）。這一頁不用登入。<b>進度直接寫在遊戲本體裡（內建基準進度）</b>：公開連結轉址會把網址後面的參數吃掉，連結帶進度這條路走不通，所以改成遊戲一打開就自動以爸爸最後存好的進度為起點（裝置上若有更高的存檔就用裝置的，取較高、不倒退；換瀏覽器、換裝置、LINE 內建瀏覽器清掉存檔都不怕，不用貼碼、不用帶參數）。爸爸收到成績後會把新進度更新進遊戲再發布，孩子點爸爸當天傳的新連結就接上進度。玩到一半重整也會自動再接回那一場。舊的帶碼連結（#YR7-…／?restore=備份碼）打開仍會合併還原、不會倒退，但平常不需要。玩到一半關掉或重整，重新打開會接回那一場的目前題目。每次按「傳成績給爸爸」或「傳目前進度給爸爸」，會直接跳 LINE 分享視窗傳短版（完成、總分、各科、累積場數／綠寶石／已學、日期），完整文字＋<b>進度備份碼</b>同時自動複製到剪貼簿，孩子在同一個 LINE 聊天室貼上再傳一次給爸爸留存（結算頁也有「複製完整備份碼」按鈕）（含國英數關卡與最佳成績、全科累積、綠寶石／經驗星／XP、已學單字、錯字與待複習錯題、四技能、融合冒險場次、不重覆出題紀錄；新備份碼為 YR8- 開頭（含最後完成冒險的日期與不重覆出題紀錄：已征服題目、待複習錯題與答對次數和作答時間、生成題進度與畢業紀錄，換瀏覽器還原也不會重覆計分或重覆出題，答錯歸零的次數不會被舊備份蓋掉），舊 YR7-／YR6-／YR5-／YR4-／YR3- 備份碼與舊連結仍可還原、不會倒退），爸爸把訊息留著就等於有備份；哪天換瀏覽器、換裝置或存檔不見，在首頁「我的進度」按<b>「還原進度」</b>貼上備份碼，確認後就會合併還原（取較高的進度，<b>不會把這台已經玩到的進度倒退覆蓋</b>）。換裝置前也可以用面板裡收起來的<b>換裝置同步（進度碼／QR Code）</b>把進度帶過去（QR 在這台裝置上離線產生，不會上傳任何資料）。成績<b>不會自動傳出</b>，玩完按結算畫面的綠色大按鈕<b>「傳成績給爸爸」</b>，直接跳 LINE 分享視窗，選爸爸按傳送，再貼上已複製的完整備份碼傳一次就好，不用截圖；如果忘記傳，成績會先存在這台裝置裡（單練一科也一樣；連續幾場沒傳會累積在一起，不會被下一場蓋掉），下次打開首頁會出現<b>「上次成績還沒傳」</b>提醒，按綠色大按鈕就能一鍵補傳全部未傳成績（同樣短版直跳 LINE、完整備份碼自動複製貼上），複製或點開 LINE 都不會直接清掉提醒，真的傳給爸爸後按「我已經傳給爸爸了」確認，提醒才消失，避免假已傳。首頁「我的進度」也有「傳目前進度給爸爸」可以一鍵傳累積進度。<b>每日日期鎖（99 分做法）：</b>這一版遊戲本體寫死有效日期 <b>2026-12-25</b>（台北時間），不依賴網址參數（轉址吃掉參數也不受影響）。只有裝置日期等於 2026-12-25 才能玩這一場計分冒險；日期早於有效日期（未來版）一律鎖定，首頁顯示「這場冒險還沒開始喔」；日期晚於有效日期（過期版）也一律鎖定，首頁顯示「這是之前的冒險，已經過期囉！請點爸爸今天傳的新連結」——兩種都不能開始計分場、也不能練習、自己選關也全部鎖住，但仍可看「我的進度」與試聽英文聲音，進度不會不見。存檔、備份碼與內建基準進度都記錄最後完成冒險的日期：2026-12-25 當天完成一場計分冒險後，再打開會顯示「今天的冒險完成了」，不能重覆計分累積，但可用「練習模式」再玩 23 題（不計分、不累積綠寶石與場數，自己選關也變練習）。之後每天早上卡寶把有效日期更新成當天、並更新基準進度再發布，爸爸傳當天的新連結；舊版本過了有效日期就自動不能玩。進度面板右上角有家長用的「重置進度」小按鈕（會再確認一次，不怕小孩誤按；重置只清掉這台多玩的進度，回到遊戲內建的基準進度，不會變成 0）。</details>
+    <div class="photo-note small">📤 玩完一場冒險，按結算畫面的綠色大按鈕「傳成績給爸爸」，直接跳到 LINE，選爸爸按傳送就好，不用截圖，一次完成！隔天打開同一個連結，就會自動換新的一場，進度也會自動接上來。</div>
+    <details class="note parent-note"><summary>👨‍👩‍👦 給家長的話（點開看）</summary>這是麥塊<b>風格</b>的網頁學習遊戲，不是真正的 Minecraft，也不能和其他玩家連線。主玩法是<b>全科融合冒險</b>：依小三課程九科一起練習，國英數教材再往進階加深，首頁按「開始冒險」直接玩，不用選科目，先教 4 個英文單字（<b>🏫 學校進度主題目前是🎨 顏色</b>：red、blue、yellow、green、orange、purple、pink、brown、black、white、gray，教學優先教 2 個顏色單字；另外 2 個是單字寶庫分級推進的新單字：基礎字彙→核心字彙→進階字彙，本版字庫 613 字已涵蓋國小核心 600 字，後續再往 1200 字進階字彙累積），再連續答 <b>23 題（國語 5、英文 5、數學 5、自然 2、社會 2、健康體育 1、藝術 1、綜合活動 1、本土語文 1，交錯出題）</b>，題目卡會標示科目。英文 5 題含聽 1（學校顏色／動物食物單字／聽句子輪替，不只顏色）、說 1（跟讀句子或看圖說英文，自我練習、不錄音不評分，唸過的說題會記錄、隔天不重覆）、讀 2、寫 1（按提示後答對不算第一次答對、會進複習佇列，不會直接征服）（遊戲內大方塊鍵盤打字，<b>發音已放慢：一般約 0.55 倍速整句唸、烏龜鈕超慢速也整句慢慢唸（分段停頓、不逐字母拼念，單字直接念單字、教學卡點單字念單字＋例句整句），聽感明顯比一般慢很多，可重播</b>），其中<b>每場至少 2 題是學校顏色主題</b>（聽顏色、看顏色打單字、What color is it? It's red. 句型輪替），其餘維持進階教材（看英文選中文／閱讀長度跟已學單字走：已學不到 40 字先讀 20–35 字短文，40–119 字約 43 字，120 字以上才讀較長短文抓主旨與細節／文法句型，文法含現在進行式、過去式入門、介系詞、疑問句、比較級），<b>學校進度與進階教材兩條線並行</b>；學校換主題時遊戲會跟著換（首頁「我的進度」會顯示目前學校主題）；國語含長篇閱讀抓主旨與推論、成語與詞彙、字音字形、量詞修辭，寓言故事用白話講、不考文言字義，階梯第 3 階新增近義成語、多音字雙讀音、連接詞與量詞正確用法；數學含兩步驟應用題、分數小數入門、圖形與角度、邏輯推理，併式與括號依小三進度移到階梯第 3 階才出現，應用題第 3 階新增排隊、間隔與年齡差；作答時不顯示計時器，能量格從 0 開始只會累積、不會扣，成績訊息以完成與進步為主、分數放在後面；國英數都有難度階梯（基礎→進階→挑戰），連續答得穩才慢慢加難，連續答錯會自動回到基礎題，不跳級；自然（植物動物、磁鐵、空氣與水、太陽月亮）、社會（家庭學校社區、節慶、交通安全）、健康體育（保健飲食、運動安全）、藝術（顏色、音樂節奏、美勞）、綜合活動（生活自理、禮貌、安全、環保）、本土語文（<b>固定選台語，不出其他本土語言</b>：台語生活詞彙，<b>先聽台語發音再選答案</b>，發音按鈕可重播、烏龜鈕慢速重播，附台羅拼音與中文意思，台語漢字和中文同字的詞（水、雨、狗、花、山等）只出聽發音選意思、不出「用台語怎麼說」避免破梗；裝置若有台語／閩南語語音會優先用該語音唸；<b>沒有台語語音時絕不用國語硬唸台語</b>，也會把無效的台語發音按鈕藏起來、只留請爸爸唸的提示，畫面會明說「這台裝置沒有台語語音，請爸爸唸給你聽」並標台羅拼音，題幹的台語漢字與台羅在作答前先遮住、作答後才顯示，避免破梗）依小三程度輪流出題，幾場下來全科都練到、題目不重複轟炸。答錯都有溫和的第二次機會，作答狀態會即時存好，玩到一半重整接回同一題的第二次機會、不能重整洗分，<b>錯題會自動混入下一場冒險複習，答對兩次就畢業</b>；<b>出過且第一次就答對的題目永遠不會再出現</b>（同一題換選項順序也算同一題；數學換數字、國語換句子、自然社會換情境都算新題；英文同一單字聽、讀、寫、說各出一次，之後避開，顏色主題也一樣），只有答錯的題目可以回來複習。題庫出完時遊戲會自動生成新題（數學換數字、國語換句子、自然社會換情境、英文顏色換句型），不會拿答對過的題目湊數；練習模式同樣不重覆已答對的題目、錯題可以再練。不重覆紀錄從這一版開始記，之前答對的少數題目可能再出現一次，答對後就永遠不再出現；結算一頁先顯示完成與進步、<b>九科各自成績</b>，總分放在後面，傳成績給爸爸的訊息也包含各科成績；國英數答得穩（以<b>第一次就答對</b>判斷：英文計分題至少 3/4、國語或數學至少 4/5，第二次猜對不算升級）就往該科下一關前進，其他科目累積答對數會記在進度裡。原本的英文 9 關、國語 8 關、數學 8 關收在首頁下方「自己選關」裡，想單練一科再點開（英文單練每關 12 題：聽 3、說 2、讀 4、寫 3）；自己選關一律是<b>練習模式，不計分、不累積綠寶石</b>，不能刷分，計分只在每天的全科冒險。這一頁不用登入。<b>進度直接寫在遊戲本體裡（內建基準進度）</b>：公開連結轉址會把網址後面的參數吃掉，連結帶進度這條路走不通，所以改成遊戲一打開就自動以爸爸最後存好的進度為起點（裝置上若有更高的存檔就用裝置的，取較高、不倒退；換瀏覽器、換裝置、LINE 內建瀏覽器清掉存檔都不怕，不用貼碼、不用帶參數）。爸爸收到成績後會把新進度更新進遊戲，孩子點同一個連結就接上進度；就算那天沒更新，同一台裝置也會自己記住進度，每天自動換新的一場。玩到一半重整也會自動再接回那一場。舊的帶碼連結（#YR7-…／?restore=備份碼）打開仍會合併還原、不會倒退，但平常不需要。玩到一半關掉或重整，重新打開會接回那一場的目前題目。每次按「傳成績給爸爸」或「傳目前進度給爸爸」，會直接跳 LINE 分享視窗，<b>一次傳出完整成績</b>（完成、總分、各科、聽說讀寫、累積場數／綠寶石／已學、日期），孩子不用再貼任何東西（結算頁另有「複製完整備份碼」按鈕，家長需要留存備份時再自己按）（含國英數關卡與最佳成績、全科累積、綠寶石／經驗星／XP、已學單字、錯字與待複習錯題、四技能、融合冒險場次、不重覆出題紀錄；新備份碼為 YR8- 開頭（含最後完成冒險的日期與不重覆出題紀錄：已征服題目、待複習錯題與答對次數和作答時間、生成題進度與畢業紀錄，換瀏覽器還原也不會重覆計分或重覆出題，答錯歸零的次數不會被舊備份蓋掉），舊 YR7-／YR6-／YR5-／YR4-／YR3- 備份碼與舊連結仍可還原、不會倒退），爸爸把訊息留著就等於有備份；哪天換瀏覽器、換裝置或存檔不見，在首頁「我的進度」按<b>「還原進度」</b>貼上備份碼，確認後就會合併還原（取較高的進度，<b>不會把這台已經玩到的進度倒退覆蓋</b>）。換裝置前也可以用面板裡收起來的<b>換裝置同步（進度碼／QR Code）</b>把進度帶過去（QR 在這台裝置上離線產生，不會上傳任何資料）。成績<b>不會自動傳出</b>，玩完按結算畫面的綠色大按鈕<b>「傳成績給爸爸」</b>，直接跳 LINE 分享視窗，選爸爸按傳送就好，一次完成，不用截圖、不用貼上；如果忘記傳，成績會先存在這台裝置裡（單練一科也一樣；連續幾場沒傳會累積在一起，不會被下一場蓋掉），下次打開首頁會出現<b>「上次成績還沒傳」</b>提醒，按綠色大按鈕就能一鍵補傳全部未傳成績（同樣一鍵直跳 LINE 傳完整成績），複製或點開 LINE 都不會直接清掉提醒，真的傳給爸爸後按「我已經傳給爸爸了」確認，提醒才消失，避免假已傳。首頁「我的進度」也有「傳目前進度給爸爸」可以一鍵傳累積進度。<b>每天自動換場：</b>遊戲用台北日期和最後完成日期判斷，每天一場計分冒險；同日玩完後再開只剩不計分練習（自己選關也一樣不計分），隔天打開同一個連結就自動換新的一場，<b>沒改版也能玩</b>，首頁會顯示今天日期。存檔、備份碼與內建基準進度都記錄最後完成冒險的日期，不會同日重覆計分。進度面板右上角有家長用的「重置進度」小按鈕（家長要輸入算術答案確認，不怕小孩誤按；重置只清掉這台多玩的進度，回到遊戲內建的基準進度，不會變成 0，而且<b>今天已完成紀錄與未傳成績提醒會保留</b>，重置不能重刷計分）。</details>
   </section>
 
   <!-- TEACH -->
@@ -572,7 +572,7 @@ body.modal-open{overflow:hidden}
     </div>
     <div class="wordbox" id="rWordsBox"><h3>🎒 本次英文單字（點一點可以再聽發音）</h3><div class="wordlist" id="rWords"></div></div>
     <div class="wordbox reviewbox"><h3 id="rReviewTitle">🌱 需要再複習的單字</h3><div id="rReview"></div></div>
-    <div class="photo-note" id="resultPhotoNote">📤 按下面綠色大按鈕，直接跳到 LINE，選爸爸按傳送就好，不用截圖！完整備份碼會同時自動複製，傳完短訊後在同一個聊天室貼上再傳一次給爸爸留著。傳好後記得按「我已經傳給爸爸了」確認；如果忘記傳，下次打開首頁會提醒你補傳喔。</div>
+    <div class="photo-note" id="resultPhotoNote">📤 按下面綠色大按鈕，直接跳到 LINE，選爸爸按傳送就好，不用截圖，一次完成！傳好後記得按「我已經傳給爸爸了」確認；如果忘記傳，下次打開首頁會提醒你補傳喔。</div>
     <button class="sharebtn" id="shareResultBtn">📤 傳成績給爸爸</button>
     <div class="share-alt" id="resultShareAlt">
       <a id="lineResultLink" href="https://line.me/R/share?text=" target="_blank" rel="noopener">💬 用 LINE 傳成績</a>
@@ -585,7 +585,7 @@ body.modal-open{overflow:hidden}
     <button class="ghostbtn" id="againBtn">再玩一次這一關</button>
     <button class="ghostbtn" id="homeBtn">← 回地圖</button>
     <button class="device-sync-btn" id="resultSyncBtn">🔄 換裝置同步（進度碼／QR，換手機／平板才需要）</button>
-    <div class="note">進度已經自動存在這台裝置上了，下次點爸爸傳的連結打開也會自動接上來。傳成績按上面的綠色大按鈕，會直接跳到 LINE，選爸爸按傳送就好；<b>完整備份碼</b>會同時自動複製，傳完短訊後在同一個聊天室貼上再傳一次給爸爸留著（進度不見時在首頁按「還原進度」貼回來就能救回）。如果沒跳到 LINE，按下面「用 LINE 傳成績」或「複製成績文字」貼到 LINE 傳出即可。換另一台手機／平板玩，才需要最下面的「換裝置同步」。</div>
+    <div class="note">進度已經自動存在這台裝置上了，下次點爸爸傳的連結打開也會自動接上來。傳成績按上面的綠色大按鈕，會直接跳到 LINE，選爸爸按傳送就好，一次完成。如果沒跳到 LINE，按下面「用 LINE 傳成績」即可。換另一台手機／平板玩，才需要最下面的「換裝置同步」。</div>
   </section>
   <div class="hotbar" id="hotbar" aria-hidden="true"></div>
 </div>
@@ -593,7 +593,7 @@ body.modal-open{overflow:hidden}
 <div class="modal hidden" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
   <div class="modal-box sync-box" id="syncBox">
     <h2 id="syncTitle">🛟 進度備份還原／同步</h2>
-    <p class="sync-desc">每次傳成績給爸爸，完整文字＋<b>進度備份碼</b>會自動複製，貼上傳給爸爸留著。進度不見、換瀏覽器或換裝置時，把爸爸留的那串備份碼貼在下面，就能把全科進度救回來，不用登入帳號。還原會<b>合併取較高的進度</b>（國英數關卡與最佳成績、全科累積、單字、錯字與待複習錯題、四技能、冒險場次都取聯集／較大值），<b>不會把這台已經玩到的進度倒退覆蓋</b>；合併前會先讓你確認。</p>
+    <p class="sync-desc">平常傳成績不用備份碼，按綠色大按鈕一鍵傳完整成績就好。這裡是家長用的備份／還原區：進度不見、換瀏覽器或換裝置時，把爸爸留的那串備份碼貼在下面，就能把全科進度救回來，不用登入帳號。還原會<b>合併取較高的進度</b>（國英數關卡與最佳成績、全科累積、單字、錯字與待複習錯題、四技能、冒險場次都取聯集／較大值），<b>不會把這台已經玩到的進度倒退覆蓋</b>；合併前會先讓你確認。</p>
 
     <h3 id="syncImportTitle">📥 貼上備份碼還原到這台</h3>
     <p class="sync-desc">把爸爸訊息裡的備份碼整串貼在下面（整段訊息一起貼也可以，會自動找出備份碼），再按還原。</p>
@@ -637,8 +637,12 @@ body.modal-open{overflow:hidden}
 
 <div class="modal hidden" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
   <div class="modal-box">
-    <h2 id="resetTitle">⚠️ 確定要重置進度嗎？</h2>
-    <p>這會清掉這台裝置上多玩的存檔（還沒傳的成績提醒也會清掉），回到遊戲內建的基準進度，也就是爸爸最後存好的進度，不會變成 0。清掉的這台進度找不回來囉。</p>
+    <h2 id="resetTitle">⚠️ 確定要重置進度嗎？（家長用）</h2>
+    <p>這會清掉這台裝置上多玩的存檔，回到遊戲內建的基準進度，也就是爸爸最後存好的進度，不會變成 0。清掉的這台進度找不回來囉。<b>今天已完成紀錄和還沒傳的成績提醒會保留</b>，重置後今天也不能再玩計分場。</p>
+    <p id="resetQuiz" style="font-weight:900"></p>
+    <label for="resetCode" style="font-weight:900">家長確認：輸入上面的答案</label>
+    <input id="resetCode" inputmode="numeric" autocomplete="off" style="display:block;width:100%;box-sizing:border-box;margin:8px 0 4px;padding:12px;font-size:20px;font-weight:900;text-align:center;border:3px solid #000">
+    <p id="resetHint" style="min-height:1.4em;font-weight:900;color:#b3261e"></p>
     <button class="bigbtn" id="resetYes">確定重置，回到基準進度</button>
     <button class="ghostbtn" id="resetNo">不要，保留進度</button>
   </div>
@@ -754,6 +758,41 @@ var VOCAB_PACKS=[
    a/an by sound (an hour, a uniform), meals take no a/an here,
    same/other need a noun, transitive verbs need an object */
 var VOCAB_EXAMPLE_FIX={
+ /* uncountable / abstract nouns never take a/an (no "a rice/rain/snow") */
+ homework:"I do my homework.",weather:"The weather is sunny today.",
+ wind:"The wind is strong today.",thunder:"I hear thunder.",
+ lightning:"I see lightning.",grass:"The grass is green.",
+ medicine:"I take medicine when I am sick.",sea:"I swim in the sea.",
+ sand:"I play in the sand.",ice:"Ice is cold.",fire:"Fire is hot.",
+ smoke:"I see smoke.",salt:"I put salt on my food.",
+ pepper:"Pepper is spicy.",english:"I learn English every day.",
+ pants:"I wear pants.",shorts:"I wear shorts.",shoes:"I wear shoes.",
+ socks:"I wear socks.",gloves:"I wear gloves.",glasses:"I wear glasses.",
+ jeans:"I wear jeans.",pajamas:"I wear pajamas at night.",
+ /* verbs the "I can ..." template would get wrong */
+ think:"I think it is good.",sit:"Please sit down.",
+ stand:"Please stand up.",sleep:"I sleep at night.",
+ study:"I study English.",hurry:"Please hurry up.",
+ laugh:"I laugh with my friends.",cry:"I do not cry.",
+ smile:"I smile at my friend.",shout:"Do not shout in class.",
+ begin:"We begin at nine.",finish:"I finish my homework.",
+ stop:"Please stop here.",move:"I can move fast.",
+ live:"I live with my family.",travel:"I travel with my family.",
+ arrive:"We arrive at school at eight.",return:"I return home at five.",
+ talk:"I talk with my friend.",reply:"I reply to my teacher.",
+ grow:"Plants grow in spring.",change:"I change my clothes.",
+ climb:"I can climb a tree.",
+ /* adjectives that need a person/thing, not bare "It is ..." */
+ strong:"He is strong.",weak:"He feels weak.",healthy:"I am healthy.",
+ tall:"He is tall.",young:"She is young.",kind:"My teacher is kind.",
+ brave:"I am brave.",careful:"Please be careful.",busy:"I am busy today.",
+ free:"I am free today.",famous:"He is famous.",
+ delicious:"The cake is delicious.",fresh:"The fruit is fresh.",
+ sweet:"The candy is sweet.",sour:"The lemon is sour.",
+ bitter:"The coffee is bitter.",salty:"The soup is salty.",
+ heavy:"The box is heavy.",light:"The bag is light.",
+ soft:"The bed is soft.",hard:"The stone is hard.",
+ dirty:"My hands are dirty.",empty:"The box is empty.",
  hour:"One hour has sixty minutes.",uniform:"I wear a uniform to school.",
  breakfast:"I eat breakfast in the morning.",lunch:"I eat lunch at school.",
  dinner:"We eat dinner together.",same:"We have the same book.",
@@ -1352,10 +1391,31 @@ var EXAMPLE_FIX={happy:"I am happy.",play:"I can play.",water:"I like water.",
  hot:"It is hot today.",red:"The flower is red.",blue:"The sky is blue.",
  purple:"The flower is purple.",orange:"The sun is orange.",
  seven:"I have seven blocks.",eight:"I have eight blocks.",
- nine:"I have nine blocks.",ten:"I have ten blocks."};
+ nine:"I have nine blocks.",ten:"I have ten blocks.",
+ /* foundation words without a teach-card example: hand-checked, and
+    uncountable nouns (rice/rain/snow/hair) never take a/an */
+ cat:"I see a cat.",dog:"I see a dog.",pig:"The pig is pink.",
+ duck:"The duck can swim.",apple:"I eat an apple.",egg:"I eat an egg.",
+ cake:"I like cake.",rice:"I eat rice.",book:"This is my book.",
+ school:"I go to school.",friend:"This is my friend.",
+ desk:"The book is on the desk.",baby:"The baby is cute.",
+ family:"I love my family.",home:"I am at home.",
+ grandma:"I love my grandma.",sun:"The sun is hot.",
+ rain:"Rain falls from the sky.",cloud:"I see a cloud.",
+ snow:"Snow is white.",car:"I see a car.",plane:"The plane can fly.",
+ truck:"The truck is big.",road:"The car is on the road.",
+ nose:"Touch your nose.",mouth:"Open your mouth.",
+ foot:"This is my foot.",hair:"My hair is black.",dance:"I can dance."};
+/* last-resort guard: these words must never get "a/an" from a template */
+var NO_ARTICLE={rice:1,rain:1,snow:1,hair:1,water:1,milk:1,bread:1,
+ cheese:1,homework:1,weather:1,wind:1,grass:1,medicine:1,sand:1,ice:1,
+ fire:1,smoke:1,sugar:1,salt:1,pepper:1,juice:1,tea:1,coffee:1,
+ soup:1,noodles:1,chicken:1,beef:1,pork:1,fruit:1,music:1,english:1,
+ math:1,science:1,space:1,chocolate:1,butter:1,honey:1,corn:1};
 ALL_WORD_OBJECTS.forEach(function(w){
  if(!w.ex)w.ex=EXAMPLE_FIX[w.en]||VOCAB_EXAMPLE_FIX[w.en]
-  ||("I see "+articleOf(w.en)+w.en+".");});
+  ||(NO_ARTICLE[w.en]?("I like "+w.en+".")
+     :("I see "+articleOf(w.en)+w.en+"."));});
 /* school-theme words join the dictionary (teach cards, mistakes, review)
    but NOT ALL_WORDS, so the progress-code bitmap order never changes */
 Object.keys(SCHOOL_THEMES).forEach(function(id){
@@ -2295,42 +2355,47 @@ function genZhMeasure(seed,tier){
   "這句用了"+r[1]+"的修辭。",rand);
 }
 var ZH_READ_NAMES=["小安","小玲","阿哲","小芸","大文","小琪","小宇","小庭"];
+/* wrongWhy must be clearly false for that place (never another
+   plausible reason to go), so each question has exactly one answer
+   that the passage supports. */
 var ZH_READ_SCENES=[
  {place:"公園",thing:"風箏",act:"放風箏",why:"今天風很大，很適合放風箏",
-  wrongWhy:["他想去公園散步","同學約他去公園玩","他想在公園吃點心"]},
+  wrongWhy:["他想去公園游泳","媽媽請他去買晚餐的材料","他想在公園搭帳篷過夜"]},
  {place:"圖書館",thing:"故事書",act:"看故事書",why:"他想知道故事的結局",
-  wrongWhy:["他想去圖書館寫功課","老師要他查資料","他想借一本漫畫"]},
+  wrongWhy:["他想去圖書館游泳","他要去圖書館買菜","他想在圖書館搭帳篷"]},
  {place:"海邊",thing:"貝殼",act:"撿貝殼",why:"退潮後沙灘上有很多貝殼",
-  wrongWhy:["他想去海邊游泳","家人帶他去海邊玩沙","他想看海邊的日落"]},
+  wrongWhy:["他想去海邊借書","他要去海邊買菜","他想在海邊練習跳繩比賽"]},
  {place:"山上",thing:"望遠鏡",act:"看遠山",why:"山上空氣好，看得很清楚",
-  wrongWhy:["他想去山上爬山","他想在山上野餐","同學約他去山上玩"]},
+  wrongWhy:["他想去山上游泳","他要去山上借書","媽媽請他去山上買菜"]},
  {place:"菜園",thing:"番茄",act:"摘番茄",why:"番茄紅了，已經成熟了",
-  wrongWhy:["他想去菜園澆水","媽媽請他去菜園拔草","他想看菜園裡的蟲子"]},
+  wrongWhy:["他想去菜園游泳","他要去菜園借書","他想在菜園搭帳篷過夜"]},
  {place:"河邊",thing:"小魚",act:"看小魚游泳",why:"河水很清澈，看得見小魚",
-  wrongWhy:["他想去河邊散步","他想在河邊野餐","家人帶他去河邊玩"]},
+  wrongWhy:["他想去河邊借書","媽媽請他去河邊買菜","他想在河邊看恐龍化石"]},
  {place:"學校操場",thing:"跳繩",act:"練習跳繩",why:"下星期有跳繩比賽，他想練習",
-  wrongWhy:["他想去操場跑步","同學約他去操場打球","他想在操場曬太陽"]},
+  wrongWhy:["他想去操場游泳","他要去操場買菜","他想在操場搭帳篷過夜"]},
  {place:"夜市",thing:"糖葫蘆",act:"買糖葫蘆",why:"糖葫蘆酸酸甜甜，是他最喜歡的點心",
-  wrongWhy:["他想去夜市玩遊戲","家人帶他去夜市吃晚餐","他想買夜市的玩具"]},
+  wrongWhy:["他想去夜市借書","他要去夜市看恐龍化石","他想在夜市練習游泳"]},
  {place:"動物園",thing:"相機",act:"拍動物照片",why:"他想把可愛的動物拍下來給家人看",
-  wrongWhy:["他想去動物園野餐","學校帶他們去動物園校外教學","他想看動物園的表演"]},
+  wrongWhy:["他想去動物園買菜","他要去動物園借書","媽媽請他去動物園買晚餐材料"]},
  {place:"農場",thing:"籃子",act:"採草莓",why:"草莓紅了，正是採收的時候",
-  wrongWhy:["他想去農場餵小羊","家人帶他去農場玩","他想看農場的牛"]},
+  wrongWhy:["他想去農場游泳","他要去農場借書","他想在農場看恐龍化石"]},
  {place:"游泳池",thing:"泳鏡",act:"練習游泳",why:"他想學會自由式",
-  wrongWhy:["他想去游泳池玩水","同學約他去游泳","天氣很熱想泡水"]},
+  wrongWhy:["他想去游泳池借書","媽媽請他去游泳池買菜","他想在游泳池搭帳篷"]},
  {place:"博物館",thing:"筆記本",act:"看恐龍化石",why:"他對恐龍很有興趣，想多了解",
-  wrongWhy:["學校帶他們去博物館參觀","他想去博物館畫畫","家人帶他去博物館玩"]},
+  wrongWhy:["他想去博物館游泳","他要去博物館買菜","他想在博物館練習跳繩"]},
  {place:"露營區",thing:"帳篷",act:"搭帳篷",why:"晚上要在這裡過夜看星星",
-  wrongWhy:["他想去露營區烤肉","家人帶他去露營","他想在露營區玩水"]},
+  wrongWhy:["他想去露營區借書","媽媽請他去露營區買菜","他想在露營區看恐龍化石"]},
  {place:"市場",thing:"購物袋",act:"買菜",why:"媽媽請他幫忙買晚餐的材料",
-  wrongWhy:["他想去市場買水果","媽媽帶他去市場逛逛","他想買市場的點心"]}];
+  wrongWhy:["他想去市場游泳","他要去市場借書","他想在市場搭帳篷過夜"]}];
 function genZhRead(seed,tier){
  var rand=seedRand(seed,tier,25),
   s=decodeSlots(seed,[ZH_READ_SCENES.length,ZH_READ_NAMES.length,3]);
  var sc=ZH_READ_SCENES[s[0]],name=ZH_READ_NAMES[s[1]];
- var passage=name+"今天去"+sc.place+"，帶著"+sc.thing+"，準備"+sc.act+"。"+
-  "因為"+sc.why+"，所以"+name+"玩得特別開心。回家前，"+name+
-  "把東西收好，還跟家人分享今天看到的事情。";
+ /* causal order: reason first, then the decision to go, then what
+    happened there — every question's answer is stated in the text */
+ var passage="因為"+sc.why+"，所以"+name+"今天決定去"+sc.place+sc.act+"。"+
+  name+"帶著"+sc.thing+"出門，到了"+sc.place+"，開心地"+sc.act+"。"+
+  "回家前，"+name+"把東西收好，還跟家人分享今天看到的事情。";
  if(tier>=2)passage+="回家的路上，"+name+"一邊走一邊想著今天的事情，"
   +"心裡覺得很滿足，還決定下次要帶家人一起來，把今天看到的、"
   +"學到的都告訴他們。";
@@ -2344,15 +2409,15 @@ function genZhRead(seed,tier){
    "整篇都在說"+name+"去"+sc.place+sc.act+"的事情。",rand,{passage:passage});
  if(s[2]===0)
   return genChoice("閱讀理解","📖 閱讀理解",name+"為什麼去"+sc.place+"？",
-   sc.why,sc.wrongWhy,"短文裡說：因為"+sc.why+"。",rand,{passage:passage});
+   sc.why,sc.wrongWhy,"短文第一句就說：因為"+sc.why+"，所以他決定去"+sc.place+"。",rand,{passage:passage});
  if(s[2]===1){
   var wrongAct=pickWrongs(ZH_READ_SCENES,s[0],"act",3,3);
   return genChoice("閱讀理解","📖 閱讀理解",name+"在"+sc.place+"做什麼？",
-   sc.act,wrongAct,"短文裡說"+name+"準備"+sc.act+"。",rand,{passage:passage});
+   sc.act,wrongAct,"短文裡說"+name+"到了"+sc.place+"，開心地"+sc.act+"。",rand,{passage:passage});
  }
  var wrongPlace=pickWrongs(ZH_READ_SCENES,s[0],"place",3,5);
  return genChoice("閱讀理解","📖 閱讀理解",name+"今天去哪裡？",
-  sc.place,wrongPlace,"短文第一句就說"+name+"今天去"+sc.place+"。",rand,
+  sc.place,wrongPlace,"短文裡說"+name+"今天決定去"+sc.place+"。",rand,
   {passage:passage});
 }
 /* ---------- 生成題：自然 / 社會 / 健康體育 / 藝術 / 綜合 / 本土（換情境） ---------- */
@@ -2476,18 +2541,40 @@ var SOC_FEST=[
  ["中秋節","賞月、吃月餅","🥮"],["元宵節","提燈籠、吃湯圓","🏮"],
  ["清明節","掃墓、懷念祖先","🌿"],["冬至","吃湯圓","🍡"],["母親節","感謝媽媽、送康乃馨","💐"],
  ["父親節","感謝爸爸","👔"],["教師節","感謝老師","🍎"],["兒童節","小朋友的節日，可以開心玩","🎈"]];
+/* descriptions that are ALSO true for a job/place must never be
+   offered as a wrong option （醫生也會照顧病人、市場和便利商店都
+   能買日常用品…), or a right answer gets marked wrong */
+var SOC_ALSO={
+ "醫生":["照顧病人"],"護理師":["幫病人看病"],
+ "警察":["救火和救人"],"消防員":["維護交通和安全","維護安全、幫助民眾"],
+ "老師":["整理書籍、幫助借書"],"圖書館員":["教學生學習"],
+ "市場":["買日常用品和食物"],"便利商店":["買菜和買日常用品"],
+ "公園":["游泳和玩水","運動和比賽"],"體育館":["散步、看花草和玩耍"],
+ "游泳池":["運動和比賽"],"醫院":["維護安全、幫助民眾"]};
+function socWrongs(table,idx){
+ var also=SOC_ALSO[table[idx][0]]||[],out=[],n=table.length;
+ for(var i=1;i<n&&out.length<3;i++){
+  var v=table[(idx+i*3)%n][1];
+  if(v!==table[idx][1]&&also.indexOf(v)<0&&out.indexOf(v)<0)out.push(v);
+ }
+ for(var j=1;j<n&&out.length<3;j++){
+  var w=table[(idx+j)%n][1];
+  if(w!==table[idx][1]&&also.indexOf(w)<0&&out.indexOf(w)<0)out.push(w);
+ }
+ return out;
+}
 function genSoc(seed,tier){
  var rand=seedRand(seed,tier,32),s=decodeSlots(seed,[8,16]);
  if(s[0]===0){
   var p=SOC_PLACES[s[1]%SOC_PLACES.length];
   return genChoice("社區家鄉","🏘️ 社區家鄉","去"+p[0]+"可以做什麼？",p[1],
-   pickWrongs(SOC_PLACES,s[1]%SOC_PLACES.length,1,3,3),
+   socWrongs(SOC_PLACES,s[1]%SOC_PLACES.length),
    p[0]+"是"+p[1]+"的地方。",rand,{pic:p[2]});
  }
  if(s[0]===1){
   var j=SOC_JOBS[s[1]%SOC_JOBS.length];
   return genChoice("職業","💼 職業",j[0]+"的工作是什麼？",j[1],
-   pickWrongs(SOC_JOBS,s[1]%SOC_JOBS.length,1,3,3),
+   socWrongs(SOC_JOBS,s[1]%SOC_JOBS.length),
    j[0]+"的工作是"+j[1]+"。",rand,{pic:j[2]});
  }
  if(s[0]===2){
@@ -3766,20 +3853,12 @@ function applySoundPref(){
 var doneLevels={};
 Object.keys(SAVE.best).forEach(function(k){if(SAVE.best[k].stars>0)doneLevels[k]=SAVE.best[k].stars;});
 
-/* ---------- 每日日期鎖（有效日期寫死在遊戲本體） ----------
-   99 分做法：VALID_DATE 是這一版冒險的有效日期（台北時間），
-   每天早上卡寶把 VALID_DATE 更新成當天、並更新內建基準進度
-   再發布，爸爸傳當天的新連結。
-   - 裝置日期（台北時間）等於 VALID_DATE：可玩今天計分場；
-     同日完成後（SAVE.lastPlayDate===今天）只剩不計分練習。
-   - 裝置日期早於或晚於 VALID_DATE：一律鎖定，計分場、練習
-     模式、自己選關全部不能開始，首頁溫和提示點爸爸今天傳的
-     新連結；仍可看我的進度與試聽英文聲音。
-   - 不靠網址參數（公開連結轉址會吃掉參數）：舊訊息的連結點開
-     只要版本過期就自動鎖定，新版本發布後同網址換成當天版。
-   - 進度靠遊戲內建基準（見 applyBaselineProgress），完成日期
-     隨存檔、備份碼與基準一起帶著（合併取較晚者、不倒退）。 */
-var VALID_DATE="2026-12-25";
+/* ---------- 每天自動換場（台北日期） ----------
+   不再把版本綁死在單一天：用台北今天日期和 SAVE.lastPlayDate
+   （最後完成計分冒險的日期，隨存檔、備份碼與內建基準一起帶著）
+   判斷。每天一場計分冒險；同日完成後再開只剩不計分練習；
+   隔天打開同一個連結就自動換新的一場，沒改版也能玩。
+   首頁顯示今天日期（verBadge 與 adventureInfo）。 */
 function pad2(n){return (n<10?"0":"")+n}
 function taipeiTodayStr(now){
  var d=now||new Date();
@@ -3805,23 +3884,15 @@ function validDateStr(s){
 }
 function dateLockState(){
  var today=taipeiTodayStr();
- /* 還沒到有效日期（未來版）：整場鎖定，等那一天再玩 */
- if(today<VALID_DATE)
-  return{locked:true,reason:"future",today:today,validDate:VALID_DATE};
- /* 已過有效日期（過期版）：整場鎖定，不能計分也不能練習 */
- if(today>VALID_DATE)
-  return{locked:true,reason:"expired",today:today,validDate:VALID_DATE};
- /* 有效日期當天已完成一場計分冒險：同日再開只玩練習 */
- if(SAVE.lastPlayDate&&SAVE.lastPlayDate===today)
-  return{locked:true,reason:"done",today:today,validDate:VALID_DATE};
- return{locked:false,reason:"",today:today,validDate:VALID_DATE};
+ /* lastPlayDate 在未來（裝置日期被調回去）也算已完成，不能倒退日期重刷 */
+ var done=!!(SAVE.lastPlayDate&&SAVE.lastPlayDate>=today);
+ return{locked:done,reason:done?"done":"",today:today};
 }
-/* 守門用：未來版與過期版都不能開始任何一場 */
-function isExpired(){var r=dateLockState().reason;return r==="expired"||r==="future"}
 function markAdventureDoneToday(startedDateStr){
- /* 記這一場開始的日期（有效日期）：存檔與備份碼都帶著；
-    就算玩到跨午夜才結算，完成日期仍是冒險當天，同日不重覆計分 */
- SAVE.lastPlayDate=validDateStr(startedDateStr)?startedDateStr:taipeiTodayStr();
+ /* 記這一場的日期：存檔與備份碼都帶著，同日不重覆計分；
+    跨午夜未玩完的場次由 crossDayGuard 改記新的一天 */
+ var d=validDateStr(startedDateStr)?startedDateStr:taipeiTodayStr();
+ if(!SAVE.lastPlayDate||d>SAVE.lastPlayDate)SAVE.lastPlayDate=d;
 }
 var START_BTN_HTML="⛏️ 開始冒險<span class=\"sub\">國5・英5・數5・自然2・社會2・健體1・藝術1・綜合1・本土台語1・共 23 題・先學英文新單字</span>";
 function renderDateLock(){
@@ -3834,36 +3905,13 @@ function renderDateLock(){
   if(practice)practice.classList.add("hidden");
   return st;
  }
- card.classList.remove("hidden");
+ card.classList.remove("hidden");card.classList.add("done");
  btn.disabled=true;
- if(st.reason==="future"){
-  /* 未來版：還沒開始，計分與練習都鎖住，只留我的進度與試聽英文聲音 */
-  card.classList.remove("done");
-  $("dateLockTitle").textContent="⏳ 這場冒險還沒開始喔！";
-  $("dateLockBody").textContent="這一場冒險的日期是 "+st.validDate+"，今天是 "+st.today+"，還沒到那一天，所以先不能玩。你的進度都還在，可以看下面的「我的進度」，也可以按「試聽英文聲音」聽聽看；到了 "+st.validDate+"，點爸爸傳的連結就能玩這一場冒險！";
-  btn.innerHTML="⏳ 這場冒險還沒開始<span class=\"sub\">"+st.validDate+" 才能玩，先等一下喔</span>";
-  if(practice)practice.classList.add("hidden");
-  $("dateLockDates").textContent="這一場日期："+st.validDate+"・今天："+st.today;
-  $("bubble").textContent="這場冒險還沒開始喔，"+st.validDate+" 再來找我玩！⏳";
-  return st;
- }
- if(st.reason==="expired"){
-  /* 過期版：計分與練習都鎖住，只留我的進度與試聽英文聲音 */
-  card.classList.remove("done");
-  $("dateLockTitle").textContent="這是之前的冒險，已經過期囉！請點爸爸今天傳的新連結";
-  $("dateLockBody").textContent="這一場冒險的日期是 "+st.validDate+"，今天是 "+st.today+"，所以這一場不能玩囉。你的進度都還在，可以看下面的「我的進度」，也可以按「試聽英文聲音」聽聽看；點爸爸今天傳的新連結，就能玩今天的冒險！";
-  btn.innerHTML="🔒 這場冒險過期囉<span class=\"sub\">請點爸爸今天傳的新連結</span>";
-  if(practice)practice.classList.add("hidden");
-  $("dateLockDates").textContent="這一場日期："+st.validDate+"・今天："+st.today;
-  $("bubble").textContent="這是之前的冒險，已經過期囉！請點爸爸今天傳的新連結，我在那邊等你！🌙";
-  return st;
- }
- card.classList.add("done");
  $("dateLockTitle").textContent="🎉 今天的冒險完成了，明天再來！";
- $("dateLockBody").textContent="今天已經玩完一場囉，綠寶石和進度都存好了。還想玩的話，按下面「練習模式」再玩一次，練習不計分、不累積綠寶石，開心玩就好！明天爸爸會傳新連結，玩新的一場。";
- btn.innerHTML="🌙 今天的冒險完成了<span class=\"sub\">明天請點爸爸傳的新連結，玩新的一場</span>";
+ $("dateLockBody").textContent="今天已經玩完一場囉，綠寶石和進度都存好了。還想玩的話，按下面「練習模式」再玩一次，練習不計分、不累積綠寶石，開心玩就好！明天打開同一個連結，就會自動換新的一場。";
+ btn.innerHTML="🌙 今天的冒險完成了<span class=\"sub\">明天打開同一個連結，自動換新的一場</span>";
  if(practice)practice.classList.remove("hidden");
- $("dateLockDates").textContent="今天："+st.today+"・這一場日期："+st.validDate;
+ $("dateLockDates").textContent="今天："+st.today+"・最後完成："+(SAVE.lastPlayDate||st.today);
  $("bubble").textContent="今天的冒險完成了，你好棒！🎉 還想玩就按「練習模式」，不計分，開心玩就好！";
  return st;
 }
@@ -3984,15 +4032,13 @@ function elapsedOf(run){
 
 /* ---------- one-tap share: score / progress text to dad ----------
    Shares plain text only (never this page's address). One tap on the green
-   button opens the LINE share / pick-a-chat window directly with a SHORT
-   message (done, total score, per-subject scores, cumulative plays / gems /
-   learned words, date) that always fits the LINE share URL. The full report
-   plus its progress backup code (YR8: full save incl. fused-adventure runs
-   and the review queue) is copied to the clipboard at the same tap, so the
-   child pastes it once more in the same LINE chat for dad to keep; a
-   「複製完整備份碼」button and the copy-text button stay as fallbacks. If the
-   save ever disappears (different browser/device, cleared data), pasting
-   that code into 首頁「還原進度」merges it back, never downgrading. */
+   button opens the LINE share / pick-a-chat window directly with ONE
+   complete message (done, total score, per-subject scores, English
+   listen/speak/read/write, cumulative plays / gems / stars / learned
+   words, date) that fits the LINE share URL. The child never pastes
+   anything and there is no second message: the backup code is NOT sent
+   with the score (dad updates the built-in baseline from the score);
+   「複製完整備份碼」stays only as a parent fallback for device changes. */
 var lastResultText="";
 function stripBackupCode(text){
  return String(text||"")
@@ -4009,11 +4055,9 @@ function appendBackupCode(text){
  if(!code)return base;
  return base+"\n🔐 進度備份碼（爸爸留著就好，進度不見時貼回遊戲「還原進度」就能救回）：\n"+code;
 }
-/* Short LINE message: the full report + backup code exceeded the LINE
-   share-URL length, so it never goes into the URL any more. This short
-   version carries only completion, total score, per-subject scores,
-   cumulative plays / gems / stars / learned words and the date, and is
-   trimmed until its LINE URL is safely short. */
+/* The one LINE message: complete score (total, per-subject, English
+   listen/speak/read/write, cumulative) with no backup code, trimmed
+   only if it would exceed a safe LINE share-URL length. */
 var LINE_SHORT_MAX=1200;
 function shortCumulativeLine(){
  return "累積"+(SAVE.adventure?SAVE.adventure.plays:0)+"場・💎"+totalGems
@@ -4038,9 +4082,12 @@ function shortSegmentInfo(seg){
 }
 function buildShortShareText(fullText){
  var base=stripBackupCode(fullText);
- var note="🔐備份碼已複製，傳完請貼上再傳一次留存。";
  if(base.indexOf("目前進度")>=0&&base.indexOf("成績記錄")<0){
-  return["📋宇嶸目前進度 "+formatStamp(new Date()),shortCumulativeLine(),note].join("\n");
+  var skp=SAVE.skills;
+  return["📋宇嶸目前進度 "+formatStamp(new Date()),shortCumulativeLine(),
+   "英文聽"+skp.listen.right+"/"+skp.listen.total+" 說"+skp.speak.done+"/"+skp.speak.total
+   +" 讀"+skp.read.right+"/"+skp.read.total+" 寫"+skp.write.right+"/"+skp.write.total,
+   "最後完成冒險 "+(SAVE.lastPlayDate||"還沒完成過")].join("\n");
  }
  var segs=base.split(/\n———\n/).filter(function(x){return x.trim();});
  var infos=segs.map(shortSegmentInfo);
@@ -4065,7 +4112,6 @@ function buildShortShareText(fullText){
  var extraIdx=-1;
  if(extra.length){extraIdx=lines.length;lines.push(extra.join("・"));}
  lines.push(shortCumulativeLine());
- lines.push(note);
  var text=lines.join("\n");
  /* guarantee the LINE URL stays safely short: drop the optional
     skills/words line first, then the oldest unsent segment lines */
@@ -4075,7 +4121,7 @@ function buildShortShareText(fullText){
   lines.splice(1,1);text=lines.join("\n");}
  if(lineShareUrl(text).length>LINE_SHORT_MAX){
   text=[lines[0],last.score?"總分"+last.score+"分":"完成囉！",
-   shortCumulativeLine(),note].join("\n");}
+   shortCumulativeLine()].join("\n");}
  return text;
 }
 /* Unsent run reports: finishing any run (fused adventure or a single
@@ -4156,10 +4202,9 @@ function formatStamp(now){
 function lineShareUrl(text){
  return "https://line.me/R/share?text="+encodeURIComponent(text);
 }
-/* The LINE share URL only ever carries the short message (see
+/* The LINE share URL carries the one complete message (see
    buildShortShareText), so it always fits and always opens the LINE
-   pick-a-chat window; the full report + backup code travels by
-   clipboard instead and is pasted in the same chat. */
+   pick-a-chat window; nothing else needs to be sent. */
 function setLineLink(el,fullText){
  if(!el)return;
  el.href=lineShareUrl(buildShortShareText(fullText));
@@ -4224,17 +4269,16 @@ function copyText(text){
  return fallback();
 }
 function copyShareText(text,statusId,onSent){
- return copyText(text).then(function(ok){
+ return copyText(buildShortShareText(text)).then(function(ok){
   setShareStatus(statusId,ok
-   ?"✅ 完整成績文字（含備份碼）複製好了！打開 LINE，貼上傳給爸爸；傳好後按「我已經傳給爸爸了」確認喔！"
+   ?"✅ 完整成績文字複製好了！傳給爸爸後，按「我已經傳給爸爸了」確認喔！"
    :"複製沒有成功，請按下面的「用 LINE 傳」按鈕。");
   if(ok&&onSent)onSent(true);
   return ok;
  });
 }
-/* Synchronous clipboard copy inside the tap gesture, before LINE opens,
-   so the full report + backup code is already on the clipboard when the
-   child lands in the LINE chat. Falls back to the async clipboard API. */
+/* Synchronous clipboard copy inside the tap gesture (parent backup-code
+   button only; the score itself goes to LINE in one message). */
 function copyTextSync(text){
  var ta=document.createElement("textarea");
  ta.value=text;ta.setAttribute("readonly","");
@@ -4252,8 +4296,8 @@ function copyFullBackup(fullText,statusId,onSent,confirmHint){
  var full=appendBackupCode(fullText);
  var done=function(ok){
   setShareStatus(statusId,ok
-   ?"🔐 完整文字＋備份碼複製好了！打開 LINE 貼上傳給爸爸留存"
-    +(confirmHint?"；傳好後按「我已經傳給爸爸了」確認喔！":"喔！")
+   ?"🔐 備份碼複製好了（家長留存／換裝置用，平常傳成績不用這個）"
+    +(confirmHint?"；成績傳好後按「我已經傳給爸爸了」確認喔！":"。")
    :"複製沒有成功，請再按一次「複製完整備份碼」。");
   if(ok&&onSent)onSent(true);
  };
@@ -4267,23 +4311,16 @@ function sendToLineOneTap(fullText,statusId,onSent,confirmHint){
  if(now-lastLineOpenAt<1200)return;
  lastLineOpenAt=now;
  sfxClick();
- var full=appendBackupCode(fullText);
- var short=buildShortShareText(full);
- var copied=copyTextSync(full)?Promise.resolve(true):copyText(full);
+ var short=buildShortShareText(fullText);
  var win=null;
  try{win=window.open(lineShareUrl(short),"_blank");}catch(e){}
  if(win){
   try{win.opener=null;}catch(e){}
   if(onSent)onSent();
-  setShareStatus(statusId,"💬 已跳到 LINE：選爸爸按傳送；完整備份碼已複製，傳完短訊後在同一個聊天室貼上再傳一次。"
+  setShareStatus(statusId,"💬 已跳到 LINE：選爸爸按傳送就好，一次完成。"
    +(confirmHint?"回來按「我已經傳給爸爸了」確認喔！":""));
-  copied.then(function(ok){
-   if(!ok)setShareStatus(statusId,"💬 已跳到 LINE：選爸爸按傳送。備份碼自動複製沒成功，回來按「複製完整備份碼」再貼給爸爸"
-    +(confirmHint?"；傳好按「我已經傳給爸爸了」。":"。"));});
  }else{
-  setShareStatus(statusId,"💬 完整備份碼已複製。請按下面用 LINE 傳的按鈕跳到 LINE，選爸爸按傳送，再貼上備份碼傳一次。");
-  copied.then(function(ok){
-   if(!ok)setShareStatus(statusId,"💬 請按下面用 LINE 傳的按鈕跳到 LINE 選爸爸傳送；備份碼請按「複製完整備份碼」複製後貼上。");});
+  setShareStatus(statusId,"💬 請按下面用 LINE 傳的按鈕，選爸爸按傳送就好，一次完成。");
  }
 }
 function renderSavePanel(){
@@ -4334,8 +4371,8 @@ function renderSavePanel(){
      +' <span class="en">'+m.en+'</span> '+w.zh+'</button>';}).join("")+"</div>";
  }
  html+='<div class="save-line" style="margin-top:10px">'
-  +(saveOK?"進度寫在遊戲裡面，點爸爸今天傳的新連結打開就會自動接上；這台裝置也會另外存一份。想讓爸爸知道目前進度，按下面綠色大按鈕一鍵傳就好。"
-          :"⚠️ 這台裝置的瀏覽器目前無法儲存進度；進度以遊戲內建基準為準，玩完請按綠色大按鈕跳 LINE 傳短版成績，再把自動複製的完整備份碼貼上傳給爸爸，爸爸會把新進度更新進遊戲。")
+  +(saveOK?"進度寫在遊戲裡面，點爸爸傳的連結打開就會自動接上；這台裝置也會另外存一份。想讓爸爸知道目前進度，按下面綠色大按鈕一鍵傳就好。"
+          :"⚠️ 這台裝置的瀏覽器目前無法儲存進度；進度以遊戲內建基準為準，玩完請按綠色大按鈕跳 LINE 傳完整成績給爸爸，爸爸會把新進度更新進遊戲。")
   +"</div>";
  el.innerHTML=html;
  Array.prototype.forEach.call(el.querySelectorAll(".chip"),function(b){
@@ -4382,9 +4419,6 @@ function clearRunSnapshot(){
  try{localStorage.removeItem(RUN_KEY);}catch(e){}
 }
 function restoreRunSnapshot(){
- /* an expired/future build never resumes a leftover run into the
-    quiz screen: the date lock is total, snapshot included */
- if(isExpired()){clearRunSnapshot();return false;}
  var o=null;
  try{o=JSON.parse(localStorage.getItem(RUN_KEY)||"null");}catch(e){}
  if(!o||!Array.isArray(o.questions)||!o.questions.length)return false;
@@ -4440,8 +4474,10 @@ function restoreRunSnapshot(){
   /* finished answering but refreshed before the result screen:
      settle the run now (stale/locked scored runs settle as practice) */
   var lockSt=dateLockState();
-  var stale=cur.startedDateStr&&cur.startedDateStr<taipeiTodayStr();
-  if(!cur.practice&&(lockSt.locked||stale))cur.practice=true;
+  /* 今天已完成計分場時，殘留場次只能當練習結算；昨天沒玩完的
+     計分場還沒計分過，結算算今天這一場（crossDayGuard 改日期） */
+  if(!cur.practice&&lockSt.locked)cur.practice=true;
+  if(cur.mode!=="adventure")cur.practice=true;
   clearRunSnapshot();
   if(cur.mode==="adventure")finishAdventure();
   else if(cur.subject)finishSubjectLevel();else finishLevel();
@@ -4547,6 +4583,9 @@ function stopAllSpeech(){
   setPlaying(b,false);});
 }
 function showSoundHint(unsupported,lang){
+ /* 台語無語音的提示已在題目卡裡（台羅拼音＋請爸爸唸），不再跳出
+    浮動提示框遮住選項 */
+ if(lang==="tw"&&!hasTwVoice())return;
  var now=Date.now();if(now-ttsHintAt<20000)return;ttsHintAt=now;
  try{
   var el=document.getElementById("soundToast");
@@ -4887,35 +4926,34 @@ function subjectDone(key){
  return Object.keys(SAVE[key].best).filter(function(k){return SAVE[key].best[k].stars>0}).length;
 }
 function renderSubjectMap(key){
- var sub=SUBJECTS[key],save=SAVE[key],lock=dateLockState();
- var practiceMode=lock.reason==="done",expiredMode=lock.reason==="expired"||lock.reason==="future";
+ var sub=SUBJECTS[key],save=SAVE[key];
+ /* 自己選關一律練習、不計分（計分只在每天的全科冒險），不能刷分 */
  $(sub.container).innerHTML=sub.levels.map(function(lv,i){
-  var locked=i+1>save.unlocked||expiredMode, best=save.best[i], done=best&&best.stars>0;
+  var locked=i+1>save.unlocked, best=save.best[i], done=best&&best.stars>0;
   return '<button class="level '+lv.cls+(locked?" locked":"")+(done?" done":"")+'" data-sub="'+key+'" data-lv="'+i+'" '+(locked?"disabled":"")
-   +' aria-label="'+sub.label+'第 '+(i+1)+' 關 '+lv.name+(expiredMode?(lock.reason==="future"?"，這場冒險還沒開始":"，這場冒險過期囉，請點爸爸今天傳的新連結"):locked?"，尚未解鎖":practiceMode?"，練習模式，不計分":"")+'">'
+   +' aria-label="'+sub.label+'第 '+(i+1)+' 關 '+lv.name+(locked?"，尚未解鎖":"，練習模式，不計分")+'">'
    +'<span class="block '+lv.block+'">'+(locked?"🔒":lv.icon)+'</span>'
    +'<span class="meta"><span class="name">'+sub.label+'第 '+(i+1)+' 關・'+lv.name+'</span><br>'
    +'<span class="desc">'+lv.desc+'・10 題・答錯有第二次機會'
    +(done?'・最佳 '+best.score+' 分':'')
-   +(practiceMode?'・🌱 練習模式（不計分）':expiredMode?'・🔒 這場冒險過期囉':'')+'</span></span>'
-   +'<span class="badge">'+(done?("★".repeat(best.stars)):(locked?"LOCKED":practiceMode?"練習 ▶":"PLAY ▶"))+'</span></button>';
+   +'・🌱 練習模式（不計分）</span></span>'
+   +'<span class="badge">'+(done?("★".repeat(best.stars)):(locked?"LOCKED":"練習 ▶"))+'</span></button>';
  }).join("");
  Array.prototype.forEach.call(document.querySelectorAll("#"+sub.container+" .level"),function(b){
   b.addEventListener("click",function(){sfxClick();
    startSubjectGuarded(b.getAttribute("data-sub"),parseInt(b.getAttribute("data-lv"),10))})});
 }
 function renderMap(){
- var lock=dateLockState();
- var practiceMode=lock.reason==="done",expiredMode=lock.reason==="expired"||lock.reason==="future";
+ /* 自己選關一律練習、不計分（計分只在每天的全科冒險），不能刷分 */
  $("levels").innerHTML=LEVELS.map(function(lv,i){
-  var locked=i+1>unlocked||expiredMode, done=doneLevels[i];
-  return '<button class="level '+lv.cls+(locked?" locked":"")+(done?" done":"")+'" data-lv="'+i+'" '+(locked?"disabled":"")+' aria-label="第 '+(i+1)+' 關 '+lv.name+'，主題'+lv.theme+(expiredMode?(lock.reason==="future"?"，這場冒險還沒開始":"，這場冒險過期囉，請點爸爸今天傳的新連結"):locked?"，尚未解鎖":practiceMode?"，練習模式，不計分":"")+'">'
+  var locked=i+1>unlocked, done=doneLevels[i];
+  return '<button class="level '+lv.cls+(locked?" locked":"")+(done?" done":"")+'" data-lv="'+i+'" '+(locked?"disabled":"")+' aria-label="第 '+(i+1)+' 關 '+lv.name+'，主題'+lv.theme+(locked?"，尚未解鎖":"，練習模式，不計分")+'">'
    +'<span class="block '+lv.block+'">'+(locked?"🔒":lv.icon)+'</span>'
    +'<span class="meta"><span class="name">第 '+(i+1)+' 關・'+lv.name+'</span><span class="theme">'+lv.theme+'</span><br>'
    +'<span class="desc">'+lv.desc+'・聽3 說2 讀4 寫3・新單字 4 個'
    +(done&&SAVE.best[i]?'・最佳 '+SAVE.best[i].score+' 分':'')
-   +(practiceMode?'・🌱 練習模式（不計分）':expiredMode?'・🔒 這場冒險過期囉':'')+'</span></span>'
-   +'<span class="badge">'+(done?("★".repeat(done)):(locked?"LOCKED":practiceMode?"練習 ▶":"PLAY ▶"))+'</span></button>';
+   +'・🌱 練習模式（不計分）</span></span>'
+   +'<span class="badge">'+(done?("★".repeat(done)):(locked?"LOCKED":"練習 ▶"))+'</span></button>';
  }).join("");
  Array.prototype.forEach.call(document.querySelectorAll("#levels .level"),function(b){
   b.addEventListener("click",function(){sfxClick();startTeachGuarded(parseInt(b.getAttribute("data-lv"),10))})});
@@ -4938,12 +4976,8 @@ function renderMap(){
   +"＋<b>🔢 數學第 "+(ai.math+1)+" 關・"+MATH_LEVELS[ai.math].name+"</b><br>"
   +"🌿 冒險階梯："+diffLine()+"<br>"
   +"全科 23 題交錯出題（國5 英5 數5 自然2 社會2 健體1 藝術1 綜合1 本土台語1）・答錯有第二次機會・錯題下一場自動複習";
- if(lock.reason==="future")$("adventureInfo").innerHTML="📅 這一場冒險日期："+lock.validDate+"・今天："+lock.today
-  +"<br>⏳ 這場冒險還沒開始喔，"+lock.validDate+" 才能玩。"
-  +"<br>下面可以看「我的進度」，也可以按「試聽英文聲音」；進度都還在，不會不見。";
- if(lock.reason==="expired")$("adventureInfo").innerHTML="📅 這一場冒險日期："+lock.validDate+"・今天："+lock.today
-  +"<br>🌙 這是之前的冒險，已經過期囉！請點爸爸今天傳的新連結。"
-  +"<br>下面可以看「我的進度」，也可以按「試聽英文聲音」；進度都還在，不會不見。";
+ var vb=$("verBadge");
+ if(vb)vb.textContent="📅 今天 "+taipeiTodayStr()+"・⭐ 全科融合冒險・小三九科一場 23 題・🏫 學校顏色＋進階教材並行・🗣️ 本土台語聽發音・會記住進度";
  renderUnsentReminder();
  renderSavePanel();
  renderHUD();
@@ -4953,7 +4987,6 @@ function renderMap(){
 /* ---------- teach ---------- */
 var teachIdx=0, teachHeard={}, pendingAdventure=null, teachPractice=false;
 function startTeach(i,advInfo,practice){
- if(isExpired()){pendingAdventure=null;show("screen-home");renderMap();return;}
  teachIdx=i;teachHeard={};pendingAdventure=advInfo||null;
  teachPractice=!!practice||!!(advInfo&&advInfo.practice);var lv=LEVELS[i];
  var teachWords=(pendingAdventure&&pendingAdventure.teachWords)?pendingAdventure.teachWords:lv.teach;
@@ -4988,7 +5021,6 @@ $("teachDone").addEventListener("click",function(){
  /* ignore a double-tap: the second tap lands after the quiz has started
     and would otherwise replace the adventure with a single level */
  if($("screen-teach").classList.contains("hidden"))return;
- if(isExpired()){pendingAdventure=null;show("screen-home");renderMap();return;}
  sfxClick();primeSpeech();
  if(pendingAdventure){var info=pendingAdventure;pendingAdventure=null;startAdventureQuiz(info)}
  else startQuiz(teachIdx,teachPractice)});
@@ -5147,8 +5179,8 @@ function buildReviewInner(q){
 
 /* ---------- quiz flow ---------- */
 function startQuiz(i,practice){
- if(isExpired()){show("screen-home");renderMap();return;}
- cur={levelIdx:i,practice:!!practice,startedDateStr:taipeiTodayStr(),questions:buildQuestions(LEVELS[i],i,{diff:diffOf("en"),plays:SAVE.adventure?SAVE.adventure.plays:0,practice:!!practice}),qi:0,points:0,gems:0,right:0,startedAt:Date.now(),elapsedSec:0,diffState:{},diffFlags:{},
+ /* 自己選關一律練習、不計分，不能刷分 */
+ cur={levelIdx:i,practice:true,startedDateStr:taipeiTodayStr(),questions:buildQuestions(LEVELS[i],i,{diff:diffOf("en"),plays:SAVE.adventure?SAVE.adventure.plays:0,practice:!!practice}),qi:0,points:0,gems:0,right:0,startedAt:Date.now(),elapsedSec:0,diffState:{},diffFlags:{},
   hearts:10,tries:0,combo:0,maxCombo:0,firstRight:0,missed:[],missedKeys:{},reviewLabels:[],
   typed:"",typeTries:0,copyMode:false,typeLocked:false,hintLevel:0,checkedTyped:"",
   skill:{listen:{right:0,total:3},speak:{done:0,total:2},read:{right:0,total:4},write:{right:0,total:3}},
@@ -5162,7 +5194,7 @@ function startQuiz(i,practice){
  show("screen-quiz");renderQuestion();
 }
 function startSubjectQuiz(key,i,practice){
- if(isExpired()){show("screen-home");renderMap();return;}
+ practice=true; /* 自己選關一律練習、不計分，不能刷分 */
  var sub=SUBJECTS[key],lv=sub.levels[i];
  var ctx=newCtx(practice);
  var plays=SAVE.adventure?SAVE.adventure.plays:0;
@@ -5450,26 +5482,21 @@ function buildAdventureQuestions(info){
 }
 function startAdventure(practice){
  var st=dateLockState();
- if(st.reason==="expired"||st.reason==="future"){show("screen-home");renderMap();return;}
  if(st.reason==="done")practice=true;
  var info=adventureIndices();
  info.teachWords=pickTeachWords();
  info.practice=!!practice;
  startTeach(info.en,info);
 }
-/* 日期鎖守門：過期版完全不能玩；有效日期當天完成後改練習模式 */
+/* 每天自動換場守門：今天已完成計分場就改練習；自己選關永遠練習 */
 function startAdventureGuarded(){
  startAdventure(dateLockState().reason==="done");
 }
 function startTeachGuarded(i){
- var st=dateLockState();
- if(st.reason==="expired"||st.reason==="future"){show("screen-home");renderMap();return;}
- startTeach(i,null,st.reason==="done");
+ startTeach(i,null,true);
 }
 function startSubjectGuarded(key,i){
- var st=dateLockState();
- if(st.reason==="expired"||st.reason==="future"){show("screen-home");renderMap();return;}
- startSubjectQuiz(key,i,st.reason==="done");
+ startSubjectQuiz(key,i,true);
 }
 function startAdventureQuiz(info){
  var qs=buildAdventureQuestions(info);
@@ -5646,16 +5673,24 @@ document.addEventListener("keydown",function(e){
  else if(e.key==="Backspace"){e.preventDefault();typeKey("back",q)}
  else if(e.key==="Enter"){e.preventDefault();checkTyping(q);}
 });
-/* a scored run left open past midnight (or into a locked day) settles
-   as practice, never as a second scored run */
+/* 跨午夜還沒玩完的計分場：還沒計分過，所以改記新的一天、照常
+   計分（算今天這一場，玩完今天就不能再開第二場計分）；如果今天
+   已經完成過計分場，這場就只能當練習，不能重覆計分。 */
 function crossDayGuard(){
  if(!cur||cur.practice||!cur.startedDateStr)return false;
- if(cur.startedDateStr===taipeiTodayStr())return false;
- cur.practice=true;
- var b=$("quizBubble");
- if(b)b.textContent="這場先當練習模式玩完，不計分，開心玩就好！🌱";
+ var today=taipeiTodayStr();
+ if(cur.startedDateStr===today)return false;
+ if(cur.mode!=="adventure"){cur.practice=true;saveRunSnapshot();return true;}
+ if(SAVE.lastPlayDate&&SAVE.lastPlayDate>=today){
+  cur.practice=true;
+  var b=$("quizBubble");
+  if(b)b.textContent="這場先當練習模式玩完，不計分，開心玩就好！🌱";
+  saveRunSnapshot();
+  return true;
+ }
+ cur.startedDateStr=today;
  saveRunSnapshot();
- return true;
+ return false;
 }
 function renderQuestion(){
  stopAllSpeech();
@@ -5784,8 +5819,8 @@ function renderQuestion(){
   /* 本土台語：有台語語音才自動唸一次；沒有就明說請爸爸唸，不硬唸。
      語音還在載入時多等一下再判斷，不誤判成沒有台語語音 */
   if(hasTwVoice())delayedSpeak(q.sayTw,0.5,350,"tw");
-  else if(twVoiceKnownMissing()){listenFallback();}
-  else delayedSpeak(q.sayTw,0.5,1200,"tw");
+  /* 無台語語音：題目卡已顯示請爸爸唸＋台羅拼音，不再加提示框遮選項 */
+  else if(!twVoiceKnownMissing())delayedSpeak(q.sayTw,0.5,1200,"tw");
  }else if(q.type.indexOf("listen")===0||q.type==="number"||q.type==="write-dict"||q.type==="readaloud"){
   if(!ttsOK){showSoundHint(true);listenFallback();}
   else delayedSpeak(q.say,0.5,350);
@@ -6063,7 +6098,7 @@ function finishPractice(){
   +"練習不計分、不累積綠寶石和場數，進度維持原樣（💎 "+totalGems+"・冒險 "
   +(SAVE.adventure?SAVE.adventure.plays:0)+" 場）。<br>"
   +"⏱ 用時 "+fmtElapsed(elapsed)+"（慢慢想也沒關係）・練習分數 "+score+" 分<br>"
-  +"今天還可以再練習；明天請點爸爸傳的新連結，玩新的一場冒險！";
+  +"今天還可以再練習；明天打開同一個連結，就會自動換新的一場冒險！";
  setResultShareVisible(false);
  if(isAdv){
   var subjCls={zh:"sk-speak",en:"sk-read",math:"sk-listen",sci:"sk-read",soc:"sk-write",
@@ -6116,7 +6151,6 @@ function finishPractice(){
  var againMode=isAdv?"adventure":(run.subject||"en"),againIdx=run.levelIdx;
  cur=null;renderHUD();show("screen-result");
  $("nextBtn").onclick=function(){sfxClick();
-  if(isExpired()){show("screen-home");renderMap();return;}
   if(againMode==="adventure")startAdventure(true);
   else if(againMode==="en")startTeach(againIdx,null,true);
   else startSubjectQuiz(againMode,againIdx,true);};
@@ -6339,7 +6373,7 @@ function finishAdventure(){
   zh:updateDifficulty("zh",sfr.zh,st.zh,{dropped:!!dFlags.zhDropped,raised:!!dFlags.zhRaised}),
   math:updateDifficulty("math",sfr.math,st.math,{dropped:!!dFlags.mathDropped,raised:!!dFlags.mathRaised})};
  var diffUp=diffChange.en>0||diffChange.zh>0||diffChange.math>0;
- /* 每日日期鎖：記下今天完成，存檔與備份碼都帶著，當天不重覆計分 */
+ /* 記下今天完成，存檔與備份碼都帶著，當天不重覆計分，隔天自動換場 */
  markAdventureDoneToday(cur.startedDateStr);
  persist();
  function advNote(icon,label,idx,adv,total){
@@ -6377,7 +6411,7 @@ function finishAdventure(){
  var resultText=[
   "📋 宇嶸的成績記錄【全科融合冒險】",
   "日期："+stamp,
-  "📅 冒險日期："+taipeiTodayStr()+"（今天的冒險完成囉）",
+  "📅 冒險日期："+(cur.startedDateStr||taipeiTodayStr())+"（今天的冒險完成囉）",
   "🎉 今天完成 23 題全科冒險，英文學了 "+teachWords.map(function(w){return w.en}).join("、")+"，繼續往前進！",
   zhLine,mathLine,enLine,
   "🏫 學校進度："+schoolTheme().icon+" "+schoolTheme().label+"主題（本場英文 "+cur.questions.filter(function(q){return q.school}).length+" 題"+schoolTheme().label+"，其餘進階教材）",
@@ -6450,11 +6484,7 @@ function unsentSentThanks(copied){
  /* called only from the 我已經傳給爸爸了 confirm buttons */
  clearUnsentResult();
  var lockSt=dateLockState();
- $("bubble").textContent=lockSt.reason==="future"
-   ?"✅ 上次成績傳好了，謝謝你！這場冒險還沒開始喔，到了那一天再來玩！"
-   :lockSt.reason==="expired"
-   ?"✅ 上次成績傳好了，謝謝你！這是之前的冒險，已經過期囉，請點爸爸今天傳的新連結！"
-   :lockSt.locked
+ $("bubble").textContent=lockSt.locked
    ?"✅ 上次成績傳好了，謝謝你！今天的冒險完成了，可以按「練習模式」再玩一次！"
    :"✅ 上次成績傳好了，謝謝你！按「開始冒險」繼續玩吧！";
  setShareStatus("homeShareStatus","✅ 上次成績傳好了！爸爸收到就能記錄了。");
@@ -6475,11 +6505,9 @@ $("copyUnsentBtn").addEventListener("click",function(){
  sfxClick();copyShareText(appendBackupCode(unsentResult.text),"unsentShareStatus",armUnsentFromHome);});
 $("lineUnsentLink").addEventListener("click",function(){
  if(!unsentResult)return;
- var text=appendBackupCode(unsentResult.text);
- this.href=lineShareUrl(buildShortShareText(text));
- if(!copyTextSync(text))copyText(text);
+ this.href=lineShareUrl(buildShortShareText(unsentResult.text));
  setShareStatus("unsentShareStatus",
-  "💬 已跳到 LINE：選爸爸按傳送；完整備份碼已複製，傳完短訊後貼上再傳一次，傳好按「我已經傳給爸爸了」確認喔！");
+  "💬 已跳到 LINE：選爸爸按傳送就好，一次完成，傳好按「我已經傳給爸爸了」確認喔！");
  /* opening LINE is not proof of sending: only arm the confirm button */
  setTimeout(armUnsentFromHome,0);});
 $("confirmUnsentBtn").addEventListener("click",function(){
@@ -6496,18 +6524,15 @@ $("copyProgressBtn").addEventListener("click",function(){
  sfxClick();updateLineLinks();copyShareText(buildProgressText(),"homeShareStatus");});
 $("lineProgressLink").addEventListener("click",function(){
  updateLineLinks();
- var text=buildProgressText();
- this.href=lineShareUrl(buildShortShareText(text));
- if(!copyTextSync(text))copyText(text);
+ this.href=lineShareUrl(buildShortShareText(buildProgressText()));
  setShareStatus("homeShareStatus",
-  "💬 已跳到 LINE：選爸爸按傳送；完整備份碼已複製，傳完短訊後貼上再傳一次喔！");});
+  "💬 已跳到 LINE：選爸爸按傳送就好，一次完成喔！");});
 $("lineResultLink").addEventListener("click",function(){
  updateLineLinks();
  var text=lastResultText?appendBackupCode(lastResultText):buildProgressText();
  this.href=lineShareUrl(buildShortShareText(text));
- if(!copyTextSync(text))copyText(text);
  setShareStatus("resultShareStatus",
-  "💬 已跳到 LINE：選爸爸按傳送；完整備份碼已複製，傳完短訊後貼上再傳一次，傳好按「我已經傳給爸爸了」確認喔！");
+  "💬 已跳到 LINE：選爸爸按傳送就好，一次完成，傳好按「我已經傳給爸爸了」確認喔！");
  setTimeout(function(){markUnsentSentIfMatches(text)},0);});
 /* (LINE tap only arms 我已經傳給爸爸了; it never clears the reminder) */
 
@@ -6516,28 +6541,41 @@ function refreshModalLock(){
   return !$(id).classList.contains("hidden");});
  document.body.classList.toggle("modal-open",open);
 }
+var resetAnswer=0;
 $("resetBtn").addEventListener("click",function(){
- sfxClick();$("resetModal").classList.remove("hidden");refreshModalLock();});
+ sfxClick();
+ var a=23+Math.floor(Math.random()*40),b=18+Math.floor(Math.random()*40);
+ resetAnswer=a+b;
+ $("resetQuiz").textContent="家長確認："+a+" + "+b+" = ?";
+ $("resetCode").value="";$("resetHint").textContent="";
+ $("resetModal").classList.remove("hidden");refreshModalLock();});
 $("resetNo").addEventListener("click",function(){
  sfxClick();$("resetModal").classList.add("hidden");refreshModalLock();});
 $("resetModal").addEventListener("click",function(e){
  if(e.target===$("resetModal")){$("resetModal").classList.add("hidden");refreshModalLock();}});
 $("resetYes").addEventListener("click",function(){
+ if(parseInt($("resetCode").value,10)!==resetAnswer){
+  $("resetHint").textContent="答案不對喔，請家長輸入正確答案再重置。";
+  return;
+ }
+ /* 重置不能重刷計分：保留今天已完成紀錄與未傳成績提醒 */
+ var today=taipeiTodayStr();
+ var keepDone=SAVE.lastPlayDate&&SAVE.lastPlayDate>=today?SAVE.lastPlayDate:"";
  try{localStorage.removeItem(SAVE_KEY);localStorage.removeItem(SAVE_BACKUP_KEY);
   localStorage.removeItem(SAVE_CORRUPT_KEY);}catch(e){}
  clearRunSnapshot();
- clearUnsentResult();
  SAVE=blankSave();
  unlocked=1;doneLevels={};totalGems=0;totalStars=0;totalXP=0;cur=null;lastResultText="";
  /* 重置只清掉這台多玩的進度，立刻回到遊戲內建基準（不會變成 0） */
  applyBaselineProgress();
+ if(keepDone&&SAVE.lastPlayDate<keepDone){SAVE.lastPlayDate=keepDone;persist();}
  $("resetModal").classList.add("hidden");refreshModalLock();
  show("screen-home");renderMap();
 });
 
 /* ---------- progress backup code + sync (manual, no account) + QR ----------
    Code format: YR8-<base64url(RLE(binary payload) + CRC16)> (YR1-YR7 still import)
-   Payload v6: v5 plus 最後完成計分冒險的日期（每日日期鎖，換瀏覽器還原
+   Payload v6: v5 plus 最後完成計分冒險的日期（每天自動換場，換瀏覽器還原
    也不重覆計分）。Payload v5: v4 plus the 分級單字寶庫 learned-word bitmap (legacy foundation
    words keep their old order first), 國語/數學 8 levels, and the 難度階梯.
    Old codes decode against the legacy word list / 5 subject levels, so a
@@ -6642,7 +6680,7 @@ function encodeProgress(save){
  var diff=save.diff||blankDiff(),streak=save.diffStreak||{en:0,zh:0,math:0};
  ["en","zh","math"].forEach(function(k){
   w(Math.min(3,Math.max(1,diff[k]||1)),2);w(Math.min(2,streak[k]||0),2);});
- /* v6: 最後完成計分冒險的日期（每日日期鎖），以 1970-01-01 起算天數存 */
+ /* v6: 最後完成計分冒險的日期（每天自動換場），以 1970-01-01 起算天數存 */
  var lpDays=0;
  if(/^\d{4}-\d{2}-\d{2}$/.test(save.lastPlayDate||"")){
   var lp=save.lastPlayDate.split("-");
@@ -7098,7 +7136,7 @@ function mergeProgress(inc,incAtFallback){
  });
  SAVE.adventureReview=SAVE.adventureReview.filter(function(r){
   return r.qid&&!localQ.done[r.qid];}).slice(-240);
- /* 每日日期鎖：還原取較晚的完成日期，舊備份不讓今天的完成紀錄倒退 */
+ /* 每天自動換場：還原取較晚的完成日期，舊備份不讓今天的完成紀錄倒退 */
  if(inc.lastPlayDate&&(!SAVE.lastPlayDate||inc.lastPlayDate>SAVE.lastPlayDate))
   SAVE.lastPlayDate=inc.lastPlayDate;
  doneLevels={};
@@ -7135,27 +7173,15 @@ function progressSummary(save){
    日期都隨基準一起帶入。之後卡寶收到成績，把新備份碼換進
    BASELINE_CODE 再發布，孩子點同一個連結就接上進度，不用貼碼、
    不用帶參數。重置進度也只回到這個基準，不會變成 0。
-   目前基準：2026-12-24 晚間 91 分（累積冒險 2 場、💎 450、已學
-   8 字 cat/dog/red/blue/yellow/green/bird/fish、經驗星 5）。這一版
-   是 12/25 版（VALID_DATE=2026-12-25）：完成日期為 2026-12-24
-   （見 BASELINE_LAST_PLAY_DATE），12/25 今天計分場可玩一次，玩完
-   變 3 場、同日再開只剩不計分練習，12/26 起整版鎖定；教學單字
-   跟著場數換新（orange/purple/rabbit/frog），不再教
-   yellow/green/bird/fish。昨天 91 分、答對率 95%，今天加強一點
-   但不跳級：英文閱讀跟已學 8 字走（20–35 字短文，不再出 80 字
-   以上長文）、聽力輪替到聽句子、說改跟讀句子，23 題不加量。 */
-var BASELINE_CODE="YR7-AnOl-YYABQ4QCgAWPoAAAQGAxgAPEABAAQAEABgAgAEABH5O0IQABQUAFHUO0IQAIwUAFAAVsAEABAAIAEAAgAIACAAgAIACAAgAIERBRS-iEURAgIIABKsQQAAQgQANA8AAAaAAAYAAwABwACCFAAUBAAAKEYCQAAEBQP8A_wDgAAAM_wCNAAerhSSjgExGYk44";
-/* 這次基準的備份碼解開只帶 6 個已學字（cat/dog/bird/fish/red/blue），
-   學校主題字 yellow/green 不在碼裡（成績訊息已學 8 字），在這裡補上，
-   空白裝置首頁才會顯示已學 8 字；下次更新基準時先解碼核對已學字數，
-   再決定這份補充清單要不要換。 */
-var BASELINE_LEARNED_EXTRA=["yellow","green"];
-/* 12/25 版：基準備份碼裡的完成日期是 2026-12-24（昨晚玩的），
-   就用這個日期，讓 12/25 今天計分場能玩一次（玩完變 3 場）。
-   裝置上若留著完成日期等於今天、但場數還沒超過基準 2 場的異常
-   存檔，完成日期同樣視為 12/24；玩完這一版場數變 3，同日再開
-   只剩不計分練習，不會重覆計分累積。 */
-var BASELINE_LAST_PLAY_DATE="2026-12-24";
+   目前基準：2026-12-25 93 分（累積冒險 3 場、💎 694、經驗星 8、
+   已學 12 字 cat/dog/red/blue/yellow/green/bird/fish/orange/purple/
+   rabbit/frog、完成日期 2026-12-25）。每天自動換場：12/25 當天
+   已完成、只剩練習，12/26 起打開同一個連結自動是新的一場計分
+   冒險，教學下一組未學單字 pink/brown/pig/duck，不重覆已學 12 字。 */
+var BASELINE_CODE="YR8-BISl-SlghAAKFbAQACHfgAAAAeDEABQCCcQAMADAAwAMAFABgAIADTydryCDAAYPAD0qHa7QgwAkDwA8ADugAwAMACAAwAGABgAYAGABgAYAGABgmZKKZ0QiiIVQQIAABQF2IIAEKIEADQfgAANgAAOAAcgA8ABAhQAGAwBAFCMAII8AAgKAAv8A_wDfAAAY_wCMABwBWSrgFmI7YAE6PAAC8lOOuSnHfJTj3kpx9yU5BFSj";
+/* YR8 備份碼已完整帶已學 12 字（含學校顏色字），不用再手補 */
+var BASELINE_LEARNED_EXTRA=[];
+var BASELINE_LAST_PLAY_DATE="2026-12-25";
 function applyBaselineProgress(){
  var inc=null;
  try{inc=decodeProgress(BASELINE_CODE);}catch(e){inc=null;}
@@ -7167,11 +7193,6 @@ function applyBaselineProgress(){
     the baseline date, so stamp them then — any device outcome after
     that (e.g. a wrong answer resetting wins) is newer and wins */
  mergeProgress(inc,Date.parse(BASELINE_LAST_PLAY_DATE+"T23:59:59+08:00"));
- if(SAVE.lastPlayDate===VALID_DATE
-    &&(!SAVE.adventure||(SAVE.adventure.plays||0)<=2)){
-  SAVE.lastPlayDate=BASELINE_LAST_PLAY_DATE;
-  persist();
- }
  return true;
 }
 
@@ -7529,11 +7550,7 @@ $("syncConfirmYes").addEventListener("click",function(){
   +" 關、數學完成 "+subjectDone("math")+" 關、冒險完成 "+(SAVE.adventure?SAVE.adventure.plays:0)
   +" 場、累積 "+SAVE.learned.length+" 個單字、💎 綠寶石 "+totalGems+"、★ 經驗星 "+totalStars
   +"、待複習錯題 "+(SAVE.adventureReview?SAVE.adventureReview.length:0)+" 題。進度都回來了，接著玩吧！";
- if(dateLockState().reason==="future")
-  summary+=" 這場冒險還沒開始喔，到了那一天再來玩。";
- else if(dateLockState().reason==="expired")
-  summary+=" 這是之前的冒險，已經過期囉，請點爸爸今天傳的新連結。";
- else if(dateLockState().locked)
+ if(dateLockState().locked)
   summary+=" 今天的冒險完成了，可以用練習模式再玩一次。";
  setSyncStatus(summary,"ok");
  closeSync();
@@ -7601,11 +7618,7 @@ function checkHashSync(){
    $("bubble").textContent="歡迎回來！你的進度自動接回來囉：冒險完成 "
     +(SAVE.adventure?SAVE.adventure.plays:0)+" 場・💎 綠寶石 "+totalGems
     +"・已學 "+SAVE.learned.length+" 個單字。"
-    +(lockSt.reason==="future"
-      ?"這場冒險還沒開始喔，到了那一天再來玩！"
-      :lockSt.reason==="expired"
-      ?"這是之前的冒險，已經過期囉，請點爸爸今天傳的新連結！"
-      :lockSt.locked
+    +(lockSt.locked
       ?"今天的冒險完成了，可以按「練習模式」再玩一次！"
       :"按「開始冒險」繼續玩！");
   }
@@ -7616,7 +7629,7 @@ window.addEventListener("hashchange",checkHashSync);
 window.addEventListener("pageshow",function(){checkHashSync();});
 
 document.addEventListener("visibilitychange",function(){
- /* 隔天再打開同一頁，日期鎖跟著今天重新判斷 */
+ /* 隔天再打開同一頁，跟著今天日期自動換場 */
  if(!document.hidden&&!$("screen-home").classList.contains("hidden"))renderMap();
 });
 /* 進度接續：先套遊戲內建基準（裝置存檔較高時不倒退），再畫首頁；
@@ -7624,12 +7637,12 @@ document.addEventListener("visibilitychange",function(){
 applyBaselineProgress();
 renderMap();
 var hashRestoreResult=checkHashSync();
-if(isExpired())clearRunSnapshot();
-if(hashRestoreResult!=="modal"&&!isExpired()&&restoreRunSnapshot()&&cur){
+if(hashRestoreResult!=="modal"&&restoreRunSnapshot()&&cur){
  var lockNow=dateLockState();
- var staleRun=cur.startedDateStr&&cur.startedDateStr<taipeiTodayStr();
- if(!cur.practice&&(lockNow.locked||staleRun)){
-  /* 今天已完成/昨天沒玩完的計分場：接回來改練習模式，不重覆計分（今天的場照常接回計分） */
+ if(cur.mode!=="adventure")cur.practice=true;
+ if(!cur.practice&&lockNow.locked){
+  /* 今天已完成計分場：殘留場次接回來改練習模式，不重覆計分；
+     昨天沒玩完的計分場還沒計分，照常接回算今天這一場 */
   cur.practice=true;
   $("quizBubble").textContent="這場先當練習模式玩完，不計分，開心玩就好！🌱";
  }else{
