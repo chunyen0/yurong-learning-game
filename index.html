@@ -157,6 +157,7 @@ input,textarea,select{font-size:16px} /* iOS: <16px input text triggers auto-zoo
 .soundtest{display:block;width:100%;min-height:58px;margin-top:12px;border:4px solid #000;background:linear-gradient(#7ec8f7,#3a9bd5);color:#06283d;font-size:20px;font-weight:900;box-shadow:inset 0 4px 0 rgba(255,255,255,.55),inset 0 -6px 0 rgba(0,0,0,.22),0 5px 0 rgba(0,0,0,.4)}
 .soundtest:active{transform:translateY(3px)}
 .soundtest .sub{display:block;font-size:14.5px;font-weight:700;margin-top:2px}
+.voice-status{margin-top:10px;background:rgba(20,14,6,.86);border:4px solid #000;box-shadow:inset 0 0 0 2px #5a5a5a;padding:10px 14px;font-size:16px;font-weight:900;line-height:1.6;text-align:center;color:#f3e9d2}
 #soundToast{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;background:#fff8e6;border:4px solid #000;color:#33240a;font-size:17px;font-weight:900;line-height:1.55;text-align:center;padding:14px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:0 6px 0 rgba(0,0,0,.45);cursor:pointer}
 @media(prefers-reduced-motion:reduce){.sbtn.playing,.bigbtn.playing,.ghostbtn.playing,.soundtest.playing,.teach.playing,.chip.playing,.wordrow.playing,.sbtn.nudge{animation:none;outline:4px solid var(--gold);outline-offset:2px}}
 .bigbtn{display:block;width:100%;min-height:64px;margin-top:16px;border:4px solid #000;background:linear-gradient(#7ee83a,#46b51c);color:#fff;
@@ -447,6 +448,7 @@ body.modal-open{overflow:hidden}
     <button class="adventure-btn" id="startAdventureBtn">⛏️ 開始冒險<span class="sub">國5・英5・數5・自然2・社會2・健體1・藝術1・綜合1・本土台語1・共 23 題・先學英文新單字</span></button>
     <button class="practice-btn hidden" id="practiceBtn">🌱 練習模式<span class="sub">再玩一次 23 題・不計分・不累積綠寶石和場數，開心練習就好</span></button>
     <button class="soundtest" id="soundTestBtn">🔊 試聽英文聲音<span class="sub">點下去會慢慢唸 Hello，確認 iPad 有聲音再開始冒險；聽不到請檢查音量和靜音（旁邊開關或控制中心）</span></button>
+    <div class="voice-status" id="voiceStatus" role="status" aria-live="polite">🗣️ 語音狀態偵測中…</div>
     <div class="adventure-info" id="adventureInfo">冒險內容載入中…</div>
 
     <div class="savepanel" id="savePanel">
@@ -530,7 +532,7 @@ body.modal-open{overflow:hidden}
     </details>
     
     <div class="photo-note small">📤 玩完一場冒險，按結算畫面的綠色大按鈕「傳成績給爸爸」，直接跳到 LINE，選爸爸按傳送就好，不用截圖，一次完成！隔天打開同一個連結，就會自動換新的一場，進度也會自動接上來。</div>
-    <details class="note parent-note"><summary>👨‍👩‍👦 給家長的話（點開看）</summary>這是麥塊<b>風格</b>的網頁學習遊戲，不是真正的 Minecraft，也不能和其他玩家連線。主玩法是<b>全科融合冒險</b>：依小三課程九科一起練習，國英數教材再往進階加深，首頁按「開始冒險」直接玩，不用選科目，先教 4 個英文單字（<b>🏫 學校進度主題目前是🎨 顏色</b>：red、blue、yellow、green、orange、purple、pink、brown、black、white、gray，教學優先教 2 個顏色單字；另外 2 個是單字寶庫分級推進的新單字：基礎字彙→核心字彙→進階字彙，本版字庫 613 字已涵蓋國小核心 600 字，後續再往 1200 字進階字彙累積），再連續答 <b>23 題（國語 5、英文 5、數學 5、自然 2、社會 2、健康體育 1、藝術 1、綜合活動 1、本土語文 1，交錯出題）</b>，題目卡會標示科目。英文 5 題含聽 1（學校顏色／動物食物單字／聽句子輪替，不只顏色）、說 1（跟讀句子或看圖說英文，自我練習、不錄音不評分，唸過的說題會記錄、隔天不重覆）、讀 2、寫 1（按提示後答對不算第一次答對、會進複習佇列，不會直接征服）（遊戲內大方塊鍵盤打字，<b>發音已放慢：一般約 0.55 倍速整句唸、烏龜鈕超慢速分意群慢慢唸（自然短語分段停頓、不逐字母拼念、不把 a／the／is 單獨切開，單字直接念單字、教學卡點單字念單字＋例句），聽感明顯比一般慢很多，可重播</b>），其中<b>每場至少 2 題是學校顏色主題</b>（聽顏色、看顏色打單字、What color is it? It's red. 句型輪替），其餘維持進階教材（看英文選中文／閱讀長度跟已學單字走：已學不到 40 字先讀 20–35 字短文，40–119 字約 43 字，120 字以上才讀較長短文抓主旨與細節／文法句型，文法含現在進行式、過去式入門、介系詞、疑問句、比較級），<b>學校進度與進階教材兩條線並行</b>；學校換主題時遊戲會跟著換（首頁「我的進度」會顯示目前學校主題）；國語含長篇閱讀抓主旨與推論、成語與詞彙、字音字形、量詞修辭，寓言故事用白話講、不考文言字義，階梯第 3 階國語混合多題型（近義成語與成語詞義／造句／辨析、多音字雙讀音、連接詞與進階詞彙、閱讀主旨與推論細節、量詞正確用法），題庫出完自動生成新題補上、不重覆轟炸；數學含兩步驟應用題、分數小數入門、圖形與角度、邏輯推理，併式與括號依小三進度移到階梯第 3 階才出現，應用題第 3 階新增排隊、間隔與年齡差；作答時不顯示計時器，能量格從 0 開始只會累積、不會扣，成績訊息以完成與進步為主、分數放在後面；國英數都有難度階梯（基礎→進階→挑戰），連續答得穩才慢慢加難，連續答錯會自動回到基礎題，不跳級；自然（植物動物、磁鐵、空氣與水、太陽月亮）、社會（家庭學校社區、節慶、交通安全）、健康體育（保健飲食、運動安全）、藝術（顏色、音樂節奏、美勞）、綜合活動（生活自理、禮貌、安全、環保）、本土語文（<b>固定選台語，不出其他本土語言</b>：台語生活詞彙，<b>先聽台語發音再選答案</b>，發音按鈕可重播、烏龜鈕慢速重播，附台羅拼音與中文意思，台語漢字和中文同字的詞（水、雨、狗、花、山等）只出聽發音選意思、不出「用台語怎麼說」避免破梗；裝置若有台語／閩南語語音會優先用該語音唸；<b>沒有台語語音時絕不用國語硬唸台語</b>，也會把無效的台語發音按鈕藏起來、只留請爸爸唸的提示，畫面會明說「這台裝置沒有台語語音，請爸爸唸給你聽」並標台羅拼音，作答前題目標籤與圖片不顯示答案圖示，題幹的台語漢字與台羅也先遮住（無台語語音時台羅只給爸爸代唸），作答後才揭示圖示、漢字與台羅，避免破梗）依小三程度輪流出題，幾場下來全科都練到、題目不重複轟炸。答錯都有溫和的第二次機會，作答狀態會即時存好，玩到一半重整接回同一題的第二次機會、不能重整洗分，<b>錯題會自動混入下一場冒險複習，答對兩次就畢業</b>；<b>出過且第一次就答對的題目永遠不會再出現</b>（同一題換選項順序也算同一題；數學換數字、國語換句子、自然社會換情境都算新題；英文同一單字聽、讀、寫、說各出一次，之後避開，顏色主題也一樣），只有答錯的題目可以回來複習。題庫出完時遊戲會自動生成新題（數學換數字、國語換句子、自然社會換情境、英文顏色換句型），<b>生成題答對後內容指紋永久保留、輪次不清除</b>，同一內容換種子也不會再出現；某一類題目全部征服時自動換同科其他新題補位，絕不拿答對過的題目湊數；練習模式同樣不重覆已答對的題目、錯題可以再練；結算一頁先顯示完成與進步、<b>九科各自成績</b>，總分放在後面，傳成績給爸爸的訊息也包含各科成績；國英數答得穩（以<b>第一次就答對</b>判斷：英文計分題至少 3/4、國語或數學至少 4/5，第二次猜對不算升級）就往該科下一關前進，其他科目累積答對數會記在進度裡。原本的英文 9 關、國語 8 關、數學 8 關收在首頁下方「自己選關」裡，想單練一科再點開（英文單練每關 12 題：聽 3、說 2、讀 4、寫 3）；自己選關一律是<b>練習模式，不計分、不累積綠寶石</b>，不能刷分，計分只在每天的全科冒險。這一頁不用登入。<b>進度直接寫在遊戲本體裡（內建基準進度）</b>：公開連結轉址會把網址後面的參數吃掉，連結帶進度這條路走不通，所以改成遊戲一打開就自動以爸爸最後存好的進度為起點（裝置上若有更高的存檔就用裝置的，取較高、不倒退；換瀏覽器、換裝置、LINE 內建瀏覽器清掉存檔都不怕，不用貼碼、不用帶參數）。爸爸收到成績後會把新進度更新進遊戲，孩子點同一個連結就接上進度；就算那天沒更新，同一台裝置也會自己記住進度，每天自動換新的一場。<b>本機進度雙層保存</b>：同一份存檔同時存在瀏覽器的 localStorage 與 IndexedDB 兩層互備，未傳成績提醒也雙層保存，其中一層被清掉時另一層會自動補回來（取較高進度、不倒退）；若整個網站資料被清除，兩層可能一起消失，這時靠爸爸留著的成績訊息／備份碼與內建基準接回。玩到一半重整也會自動再接回那一場。舊的帶碼連結（#YR7-…／?restore=備份碼）打開仍會合併還原、不會倒退，但平常不需要。玩到一半關掉或重整，重新打開會接回那一場的目前題目。每次按「傳成績給爸爸」或「傳目前進度給爸爸」，會直接跳 LINE 分享視窗，<b>一次傳出完整成績</b>（完成、總分、各科、聽說讀寫、累積場數／綠寶石／已學、日期），孩子不用再貼任何東西（結算頁另有「複製完整備份碼」按鈕，家長需要留存備份時再自己按）（含國英數關卡與最佳成績、全科累積、綠寶石／經驗星／XP、已學單字、錯字與待複習錯題、四技能、融合冒險場次、不重覆出題紀錄；新備份碼為 YR8- 開頭（含最後完成冒險的日期與不重覆出題紀錄：已征服題目、待複習錯題與答對次數和作答時間、生成題進度與畢業紀錄，換瀏覽器還原也不會重覆計分或重覆出題，答錯歸零的次數不會被舊備份蓋掉），舊 YR7-／YR6-／YR5-／YR4-／YR3- 備份碼與舊連結仍可還原、不會倒退），爸爸把訊息留著就等於有備份；哪天換瀏覽器、換裝置或存檔不見，在首頁「我的進度」按<b>「還原進度」</b>貼上備份碼，確認後就會合併還原（取較高的進度，<b>不會把這台已經玩到的進度倒退覆蓋</b>）。換裝置前也可以用面板裡收起來的<b>換裝置同步（進度碼／QR Code）</b>把進度帶過去（QR 在這台裝置上離線產生，不會上傳任何資料）。成績<b>不會自動傳出</b>，玩完按結算畫面的綠色大按鈕<b>「傳成績給爸爸」</b>，直接跳 LINE 分享視窗，選爸爸按傳送就好，一次完成，不用截圖、不用貼上；如果忘記傳，成績會先存在這台裝置裡（單練一科也一樣；連續幾場沒傳會累積在一起，不會被下一場蓋掉），下次打開首頁會出現<b>「上次成績還沒傳」</b>提醒，按綠色大按鈕就能一鍵補傳全部未傳成績（同樣一鍵直跳 LINE 傳完整成績），複製或點開 LINE 都不會直接清掉提醒，真的傳給爸爸後按「我已經傳給爸爸了」確認，提醒才消失，避免假已傳。首頁「我的進度」也有「傳目前進度給爸爸」可以一鍵傳累積進度。<b>每天自動換場：</b>遊戲用台北日期和最後完成日期判斷，每天一場計分冒險；同日玩完後再開只剩不計分練習（自己選關也一樣不計分），隔天打開同一個連結就自動換新的一場，<b>沒改版也能玩</b>，首頁會顯示今天日期。存檔、備份碼與內建基準進度都記錄最後完成冒險的日期，不會同日重覆計分。進度面板右上角有家長用的「重置進度」小按鈕（家長要輸入算術答案確認，不怕小孩誤按；重置只清掉這台多玩的進度，回到遊戲內建的基準進度，不會變成 0，而且<b>今天已完成紀錄與未傳成績提醒會保留</b>，重置不能重刷計分）。</details>
+    <details class="note parent-note"><summary>👨‍👩‍👦 給家長的話（點開看）</summary>這是麥塊<b>風格</b>的網頁學習遊戲，不是真正的 Minecraft，也不能和其他玩家連線。主玩法是<b>全科融合冒險</b>：依小三課程九科一起練習，國英數教材再往進階加深，首頁按「開始冒險」直接玩，不用選科目，先教 4 個英文單字（<b>🏫 學校進度主題目前是🎨 顏色</b>：red、blue、yellow、green、orange、purple、pink、brown、black、white、gray，教學優先教 2 個顏色單字；另外 2 個是單字寶庫分級推進的新單字：基礎字彙→核心字彙→進階字彙，本版字庫 613 字已涵蓋國小核心 600 字，後續再往 1200 字進階字彙累積），再連續答 <b>23 題（國語 5、英文 5、數學 5、自然 2、社會 2、健康體育 1、藝術 1、綜合活動 1、本土語文 1，交錯出題）</b>，題目卡會標示科目。英文 5 題含聽 1（學校顏色／動物食物單字／聽句子輪替，不只顏色）、說 1（跟讀句子或看圖說英文，自我練習、不錄音不評分，唸過的說題會記錄、隔天不重覆）、讀 2、寫 1（按提示後答對不算第一次答對、會進複習佇列，不會直接征服）（遊戲內大方塊鍵盤打字，<b>發音已放慢：一般約 0.55 倍速整句唸、烏龜鈕超慢速分意群慢慢唸（自然短語分段停頓、不逐字母拼念、不把 a／the／is 單獨切開，單字直接念單字、教學卡點單字念單字＋例句），聽感明顯比一般慢很多，可重播</b>），其中<b>每場至少 2 題是學校顏色主題</b>（聽顏色、看顏色打單字、What color is it? It's red. 句型輪替），其餘維持進階教材（看英文選中文／閱讀長度跟已學單字走：已學不到 40 字先讀 20–35 字短文，40–119 字約 43 字，120 字以上才讀較長短文抓主旨與細節／文法句型，文法含現在進行式、過去式入門、介系詞、疑問句、比較級），<b>學校進度與進階教材兩條線並行</b>；學校換主題時遊戲會跟著換（首頁「我的進度」會顯示目前學校主題）；國語含長篇閱讀抓主旨與推論、成語與詞彙、字音字形、量詞修辭，寓言故事用白話講、不考文言字義，階梯第 3 階國語混合多題型（近義成語與成語詞義／造句／辨析、多音字雙讀音、連接詞與進階詞彙、閱讀主旨與推論細節、量詞正確用法），題庫出完自動生成新題補上、不重覆轟炸；數學含兩步驟應用題、分數小數入門、圖形與角度、邏輯推理，併式與括號依小三進度移到階梯第 3 階才出現，應用題第 3 階新增排隊、間隔與年齡差；作答時不顯示計時器，能量格從 0 開始只會累積、不會扣，成績訊息以完成與進步為主、分數放在後面；國英數都有難度階梯（基礎→進階→挑戰），連續答得穩才慢慢加難，連續答錯會自動回到基礎題，不跳級；自然（植物動物、磁鐵、空氣與水、太陽月亮）、社會（家庭學校社區、節慶、交通安全）、健康體育（保健飲食、運動安全）、藝術（顏色、音樂節奏、美勞）、綜合活動（生活自理、禮貌、安全、環保）、本土語文（<b>固定選台語，不出其他本土語言</b>：台語生活詞彙，<b>先聽台語發音再選答案</b>，發音按鈕可重播、烏龜鈕慢速重播，附台羅拼音與中文意思，台語漢字和中文同字的詞（水、雨、狗、花、山等）只出聽發音選意思、不出「用台語怎麼說」避免破梗；裝置若有台語／閩南語語音會優先用該語音唸；<b>沒有台語語音時絕不用國語硬唸台語</b>，也會把無效的台語發音按鈕藏起來、只留請爸爸唸的提示，畫面會明說「這台裝置沒有台語語音，請爸爸唸給你聽」並標台羅拼音，作答前題目標籤與圖片不顯示答案圖示，題幹的台語漢字與台羅也先遮住（無台語語音時台羅只給爸爸代唸），作答後才揭示圖示、漢字與台羅，避免破梗）依小三程度輪流出題，幾場下來全科都練到、題目不重複轟炸。答錯都有溫和的第二次機會，作答狀態會即時存好，玩到一半重整接回同一題的第二次機會、不能重整洗分，<b>錯題會自動混入下一場冒險複習，答對兩次就畢業</b>；<b>出過且第一次就答對的題目永遠不會再出現</b>（同一題換選項順序也算同一題；數學換數字、國語換句子、自然社會換情境都算新題；英文同一單字聽、讀、寫、說各出一次，之後避開，顏色主題也一樣），只有答錯的題目可以回來複習。題庫出完時遊戲會自動生成新題（數學換數字、國語換句子、自然社會換情境、英文顏色換句型），<b>生成題答對後內容指紋永久保留、輪次不清除</b>，同一內容換種子也不會再出現；某一類題目全部征服時自動換同科其他新題補位，絕不拿答對過的題目湊數；練習模式同樣不重覆已答對的題目、錯題可以再練；結算一頁先顯示完成與進步、<b>九科各自成績</b>，總分放在後面，傳成績給爸爸的訊息也包含各科成績；國英數答得穩（以<b>第一次就答對</b>判斷：英文計分題至少 3/4、國語或數學至少 4/5，第二次猜對不算升級）就往該科下一關前進，其他科目累積答對數會記在進度裡。原本的英文 9 關、國語 8 關、數學 8 關收在首頁下方「自己選關」裡，想單練一科再點開（英文單練每關 12 題：聽 3、說 2、讀 4、寫 3）；自己選關一律是<b>練習模式，不計分、不累積綠寶石</b>，不能刷分，計分只在每天的全科冒險。這一頁不用登入。<b>進度直接寫在遊戲本體裡（內建基準進度）</b>：公開連結轉址會把網址後面的參數吃掉，連結帶進度這條路走不通，所以改成遊戲一打開就自動以爸爸最後存好的進度為起點（裝置上若有更高的存檔就用裝置的，取較高、不倒退；換瀏覽器、換裝置、LINE 內建瀏覽器清掉存檔都不怕，不用貼碼、不用帶參數）。爸爸收到成績後會把新進度更新進遊戲，孩子點同一個連結就接上進度；就算那天沒更新，同一台裝置也會自己記住進度，每天自動換新的一場。<b>本機進度雙層保存</b>：同一份存檔同時存在瀏覽器的 localStorage 與 IndexedDB 兩層互備，未傳成績提醒也雙層保存，其中一層被清掉時另一層會自動補回來（取較高進度、不倒退）；若整個網站資料被清除，兩層可能一起消失，這時靠爸爸留著的成績訊息／備份碼與內建基準接回。玩到一半重整也會自動再接回那一場。舊的帶碼連結（#YR7-…／?restore=備份碼）打開仍會合併還原、不會倒退，但平常不需要。玩到一半關掉或重整，重新打開會接回那一場的目前題目。每次按「傳成績給爸爸」或「傳目前進度給爸爸」，會直接跳 LINE 分享視窗，<b>一次傳出完整成績</b>（完成、總分、各科、聽說讀寫、累積場數／綠寶石／已學、日期），孩子不用再貼任何東西（結算頁另有「複製完整備份碼」按鈕，家長需要留存備份時再自己按）（含國英數關卡與最佳成績、全科累積、綠寶石／經驗星／XP、已學單字、錯字與待複習錯題、四技能、融合冒險場次、不重覆出題紀錄；新備份碼為 YR8- 開頭（含最後完成冒險的日期與不重覆出題紀錄：已征服題目、待複習錯題與答對次數和作答時間、生成題進度與畢業紀錄，換瀏覽器還原也不會重覆計分或重覆出題，答錯歸零的次數不會被舊備份蓋掉），舊 YR7-／YR6-／YR5-／YR4-／YR3- 備份碼與舊連結仍可還原、不會倒退），爸爸把訊息留著就等於有備份；哪天換瀏覽器、換裝置或存檔不見，在首頁「我的進度」按<b>「還原進度」</b>貼上備份碼，確認後就會合併還原（取較高的進度，<b>不會把這台已經玩到的進度倒退覆蓋</b>）。換裝置前也可以用面板裡收起來的<b>換裝置同步（進度碼／QR Code）</b>把進度帶過去（QR 在這台裝置上離線產生，不會上傳任何資料）。成績<b>不會自動傳出</b>，玩完按結算畫面的綠色大按鈕<b>「傳成績給爸爸」</b>，直接跳 LINE 分享視窗，選爸爸按傳送就好，一次完成，不用截圖、不用貼上；如果忘記傳，成績會先存在這台裝置裡（單練一科也一樣；連續幾場沒傳會累積在一起，不會被下一場蓋掉），下次打開首頁會出現<b>「上次成績還沒傳」</b>提醒，按綠色大按鈕就能一鍵補傳全部未傳成績（同樣一鍵直跳 LINE 傳完整成績），複製或點開 LINE 都不會直接清掉提醒，真的傳給爸爸後按「我已經傳給爸爸了」確認，提醒才消失，避免假已傳。首頁「我的進度」也有「傳目前進度給爸爸」可以一鍵傳累積進度。<b>每天自動換場：</b>遊戲用台北日期和最後完成日期判斷，每天一場計分冒險；同日玩完後再開只剩不計分練習（自己選關也一樣不計分），隔天打開同一個連結就自動換新的一場，<b>沒改版也能玩</b>，首頁會顯示今天日期。存檔、備份碼與內建基準進度都記錄最後完成冒險的日期，不會同日重覆計分。進度面板右上角有家長用的「重置進度」小按鈕（家長要輸入算術答案確認，不怕小孩誤按；重置只清掉這台多玩的進度，回到遊戲內建的基準進度，不會變成 0，而且<b>今天已完成紀錄與未傳成績提醒會保留</b>，重置不能重刷計分）。<b>備份碼還原防呆：</b>備份碼解不開時會明確顯示失敗原因（找不到備份碼、太短、檢查碼對不上等），並明說這台目前進度完全保留、沒有被改動；還原確認畫面會對照合併前、備份內容與合併後預計（取較高／聯集），還原成功訊息也附合併前後摘要，進度絕不倒退。<b>每日鎖定雙重檢查：</b>同時用台北日期與 UTC+8 換算日期對照，並記錄完成時的 UTC 時間戳，任一紀錄顯示今天已完成就只剩練習；跨日還沒玩完的殘留場次一律改練習模式並明確提示，不計分、不吃掉今天的計分場。<b>語音狀態：</b>首頁會顯示英文／台語語音偵測結果；沒有台語語音時明確請爸爸唸並附台羅拼音、不用國語硬唸；英文聽力題在裝置沒有英文語音（或手動重播仍無聲）時會顯示文字提示幫忙完成，不會卡住，看文字答對會進複習佇列、下次有聲音再聽一次。</details>
   </section>
 
   <!-- TEACH -->
@@ -3811,7 +3813,7 @@ function parseSubject(o,levelCount){
  return d;
 }
 function blankSave(){
- return{unlocked:1,best:{},gems:0,stars:0,xp:0,learned:[],mistakes:[],skills:blankSkills(),zh:blankSubject(),math:blankSubject(),extra:blankExtra(),adventure:{plays:0,best:0},adventureReview:[],diff:blankDiff(),diffStreak:{en:0,zh:0,math:0},lastPlayDate:"",qhist:{done:{},gen:{},ck:{}}};
+ return{unlocked:1,best:{},gems:0,stars:0,xp:0,learned:[],mistakes:[],skills:blankSkills(),zh:blankSubject(),math:blankSubject(),extra:blankExtra(),adventure:{plays:0,best:0},adventureReview:[],diff:blankDiff(),diffStreak:{en:0,zh:0,math:0},lastPlayDate:"",lastPlayAtUtc:0,qhist:{done:{},gen:{},ck:{}}};
 }
 function isBlankSave(d){
  if(!d)return true;
@@ -3963,6 +3965,8 @@ function normalizeSave(o){
    d.adventureReview=d.adventureReview.slice(-240);
   }
   d.lastPlayDate=(typeof o.lastPlayDate==="string"&&validDateStr(o.lastPlayDate))?o.lastPlayDate:"";
+  var lpUtc=parseInt(o.lastPlayAtUtc,10);
+  d.lastPlayAtUtc=(lpUtc>0&&lpUtc<4102444800000)?lpUtc:0;
  return d;
 }
 function readStoredSave(key){
@@ -4016,6 +4020,13 @@ Object.keys(SAVE.best).forEach(function(k){if(SAVE.best[k].stars>0)doneLevels[k]
    隔天打開同一個連結就自動換新的一場，沒改版也能玩。
    首頁顯示今天日期（verBadge 與 adventureInfo）。 */
 function pad2(n){return (n<10?"0":"")+n}
+function utcPlus8DateStr(ms){
+ /* pure UTC arithmetic (Taipei is UTC+8, no daylight saving): an
+    independent second conversion that does not rely on the device
+    time-zone database, used to double-check the Taipei date below */
+ var t=new Date((ms==null?Date.now():ms)+8*60*60*1000);
+ return t.getUTCFullYear()+"-"+pad2(t.getUTCMonth()+1)+"-"+pad2(t.getUTCDate());
+}
 function taipeiTodayStr(now){
  var d=now||new Date();
  try{
@@ -4028,8 +4039,14 @@ function taipeiTodayStr(now){
    else if(p.type==="day")da=p.value;});
   if(y&&mo&&da)return y+"-"+pad2(parseInt(mo,10))+"-"+pad2(parseInt(da,10));
  }catch(e){}
- var t=new Date(d.getTime()+8*60*60*1000);
- return t.getUTCFullYear()+"-"+pad2(t.getUTCMonth()+1)+"-"+pad2(t.getUTCDate());
+ return utcPlus8DateStr(d.getTime());
+}
+function taipeiDateOfUtc(ms){return ms?utcPlus8DateStr(ms):""}
+function formatTaipeiDateTimeUtc(ms){
+ if(!ms)return "";
+ var t=new Date(ms+8*60*60*1000);
+ return t.getUTCFullYear()+"-"+pad2(t.getUTCMonth()+1)+"-"+pad2(t.getUTCDate())
+  +" "+pad2(t.getUTCHours())+":"+pad2(t.getUTCMinutes());
 }
 function validDateStr(s){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(s||""))return false;
@@ -4038,17 +4055,35 @@ function validDateStr(s){
  var dt=new Date(Date.UTC(y,mo-1,da));
  return dt.getUTCFullYear()===y&&dt.getUTCMonth()===mo-1&&dt.getUTCDate()===da;
 }
-function dateLockState(){
- var today=taipeiTodayStr();
- /* lastPlayDate 在未來（裝置日期被調回去）也算已完成，不能倒退日期重刷 */
- var done=!!(SAVE.lastPlayDate&&SAVE.lastPlayDate>=today);
- return{locked:done,reason:done?"done":"",today:today};
+function dateLockState(nowMs){
+ var now=nowMs||Date.now();
+ var todayTaipei=taipeiTodayStr(new Date(now));
+ var todayUtc8=utcPlus8DateStr(now);
+ /* double check: the Intl Taipei date and the pure UTC+8 conversion
+    must agree. If they ever disagree (broken time-zone data on the
+    device), trust the earlier date so a finished day can never
+    reopen for a second scored run. */
+ var today=todayTaipei<todayUtc8?todayTaipei:todayUtc8;
+ /* lastPlayDate in the future (device date moved back) also counts
+    as done; the stored UTC completion timestamp is checked the
+    same way, so either record alone keeps the day locked */
+ var byDate=!!(SAVE.lastPlayDate&&SAVE.lastPlayDate>=today);
+ var lastUtc=SAVE.lastPlayAtUtc||0;
+ var byUtc=!!(lastUtc&&taipeiDateOfUtc(lastUtc)>=today);
+ var done=byDate||byUtc;
+ return{locked:done,reason:done?"done":"",today:today,
+  todayTaipei:todayTaipei,todayUtc8:todayUtc8,
+  consistent:todayTaipei===todayUtc8,lastPlayAtUtc:lastUtc};
 }
 function markAdventureDoneToday(startedDateStr){
- /* 記這一場的日期：存檔與備份碼都帶著，同日不重覆計分；
-    跨午夜未玩完的場次由 crossDayGuard 改記新的一天 */
- var d=validDateStr(startedDateStr)?startedDateStr:taipeiTodayStr();
+ /* record both the Taipei date and the UTC completion timestamp;
+    the backup code carries the date, this device also keeps the
+    timestamp, and dateLockState double-checks the two */
+ var st=dateLockState();
+ var d=validDateStr(startedDateStr)?startedDateStr:st.today;
+ if(st.today>d)d=st.today;
  if(!SAVE.lastPlayDate||d>SAVE.lastPlayDate)SAVE.lastPlayDate=d;
+ SAVE.lastPlayAtUtc=Date.now();
 }
 var START_BTN_HTML="⛏️ 開始冒險<span class=\"sub\">國5・英5・數5・自然2・社會2・健體1・藝術1・綜合1・本土台語1・共 23 題・先學英文新單字</span>";
 function renderDateLock(){
@@ -4067,7 +4102,9 @@ function renderDateLock(){
  $("dateLockBody").textContent="今天已經玩完一場囉，綠寶石和進度都存好了。還想玩的話，按下面「練習模式」再玩一次，練習不計分、不累積綠寶石，開心玩就好！明天打開同一個連結，就會自動換新的一場。";
  btn.innerHTML="🌙 今天的冒險完成了<span class=\"sub\">明天打開同一個連結，自動換新的一場</span>";
  if(practice)practice.classList.remove("hidden");
- $("dateLockDates").textContent="今天："+st.today+"・最後完成："+(SAVE.lastPlayDate||st.today);
+ $("dateLockDates").textContent="今天（台北）："+st.todayTaipei+"・UTC+8 對照："+st.todayUtc8
+  +"・最後完成："+(SAVE.lastPlayDate||st.today)
+  +(st.lastPlayAtUtc?"（完成時間 "+formatTaipeiDateTimeUtc(st.lastPlayAtUtc)+"）":"");
  $("bubble").textContent="今天的冒險完成了，你好棒！🎉 還想玩就按「練習模式」，不計分，開心玩就好！";
  return st;
 }
@@ -4094,6 +4131,7 @@ function storedHasMore(st){
  if(bestMore)return true;
  if(st.lastPlayDate&&(!SAVE.lastPlayDate||st.lastPlayDate>SAVE.lastPlayDate))
   return true;
+ if((st.lastPlayAtUtc||0)>(SAVE.lastPlayAtUtc||0))return true;
  if((st.learned||[]).some(function(en){return SAVE.learned.indexOf(en)<0}))
   return true;
  var sq=(st.qhist||{done:{},gen:{},ck:{}}),lq=qhist(),k;
@@ -4779,6 +4817,8 @@ function restoreRunSnapshot(){
  }
  cur=o;
  cur.practice=!!o.practice;
+ if(!cur.startedAtUtc&&validDateStr(cur.startedDateStr))
+  cur.startedAtUtc=Date.parse(cur.startedDateStr+"T12:00:00+08:00");
  /* a refresh during the feedback pause must not re-answer (or
     double-count) the question that was just resolved */
  cur.resolvedQi=cur.resolvedQi||{};
@@ -4815,9 +4855,10 @@ function restoreRunSnapshot(){
   /* finished answering but refreshed before the result screen:
      settle the run now (stale/locked scored runs settle as practice) */
   var lockSt=dateLockState();
-  /* 今天已完成計分場時，殘留場次只能當練習結算；昨天沒玩完的
-     計分場還沒計分過，結算算今天這一場（crossDayGuard 改日期） */
-  if(!cur.practice&&lockSt.locked)cur.practice=true;
+  /* 跨日殘留（或今天已完成計分場）只能當練習結算，不重覆計分，
+     也不吃掉今天的計分場 */
+  if(!cur.practice&&(lockSt.locked||runCrossDay(cur))){
+   cur.practice=true;cur.crossDayPractice=true;}
   if(cur.mode!=="adventure")cur.practice=true;
   clearRunSnapshot();
   if(cur.mode==="adventure")finishAdventure();
@@ -4881,6 +4922,7 @@ function pickVoice(){
         ||zh.filter(function(v){return /zh[-_](TW|Hant)/i.test(v.lang)})[0]
         ||zh.filter(function(v){return v.localService})[0]||zh[0]||null;
  }catch(e){}
+ renderVoiceStatus();
 }
 if(ttsOK){
  pickVoice();
@@ -4913,6 +4955,27 @@ function hasTwVoice(){
    still loading): only then hide the Taiwanese buttons */
 function twVoiceKnownMissing(){
  return !ttsOK||(ttsVoicesLoaded&&!hasTwVoice());
+}
+function enVoiceKnownMissing(){
+ return !ttsOK||(ttsVoicesLoaded&&!ttsVoice);
+}
+function voiceStatusText(){
+ if(!ttsOK)return "🔇 語音狀態：這台裝置不支援語音播放。英文聽力題會顯示文字提示幫忙完成，不會卡住；台語請爸爸唸給你聽（附台羅拼音）。";
+ if(!ttsVoicesLoaded&&!ttsVoice&&!ttsVoiceTw)
+  return "🗣️ 語音狀態：聲音準備中…英文語音偵測中・台語語音偵測中（沒有台語語音時會請爸爸唸，不會用國語硬唸）。";
+ var en=ttsVoice?("✅ 有英文語音（"+(ttsVoice.lang||"en")+"）")
+  :(ttsVoicesLoaded?"❌ 沒有英文語音，聽力題會顯示文字提示幫忙完成，不會卡住":"英文語音偵測中");
+ var tw=ttsVoiceTw?("✅ 有台語語音（"+(ttsVoiceTw.lang||"nan")+"）")
+  :(ttsVoicesLoaded?"❌ 沒有台語語音，請爸爸唸給你聽（附台羅拼音，不會用國語硬唸）":"台語語音偵測中");
+ return "🗣️ 語音狀態："+en+"・"+tw+"。聽不到時請爸爸檢查音量和靜音，再按「試聽英文聲音」確認。";
+}
+function renderVoiceStatus(){
+ try{
+  var el=document.getElementById("voiceStatus");
+  if(!el)return;
+  var t=voiceStatusText();
+  if(el.textContent!==t)el.textContent=t;
+ }catch(e){}
 }
 var ttsBtn=null;
 function stopAllSpeech(){
@@ -4947,10 +5010,14 @@ function showSoundHint(unsupported,lang){
   el._hideTimer=setTimeout(function(){el.classList.add("hidden")},8000);
  }catch(e){}
 }
-/* no-audio fallback: never print the answer. English listening asks to
-   check volume and replay; Taiwanese without a nan voice asks dad to
-   read it aloud (romanization shown, characters stay masked). */
-function listenFallback(){
+/* no-audio fallback: Taiwanese without a nan voice asks dad to read
+   it aloud (romanization shown, characters stay masked). English
+   listening first asks to check volume and replay; when this device
+   definitively has no English voice (or a manual replay just
+   failed), the English text is shown as a backup so the question
+   can always be finished — answering from the text counts as
+   not-yet-mastered (review queue), never as a listening conquer. */
+function listenFallback(revealText){
  try{
   if(!cur||$("screen-quiz").classList.contains("hidden"))return;
   var q=cur.questions[cur.qi];if(!q||(!q.say&&!q.sayTw))return;
@@ -4970,7 +5037,13 @@ function listenFallback(){
    return;
   }
   if(!(q.type.indexOf("listen")===0||q.type==="number"||q.type==="write-dict"))return;
-  el.innerHTML="🔇 聽不到聲音嗎？請爸爸檢查 iPad 音量和靜音（旁邊開關或控制中心），再按一次「聽發音」慢慢聽喔！";
+  if(revealText||enVoiceKnownMissing()){
+   q.audioRevealed=true;
+   el.innerHTML="🔇 這台裝置沒有英文聲音，先看文字完成這一題，不會卡住喔：<br><b>"
+    +q.say+"</b><br>看完選答案（或把單字打出來）就好，下次有聲音再聽一次！";
+  }else{
+   el.innerHTML="🔇 聽不到聲音嗎？請爸爸檢查 iPad 音量和靜音（旁邊開關或控制中心），再按一次「聽發音」慢慢聽喔！還是沒聲音的話，題目會顯示文字提示幫忙完成，不會卡住。";
+  }
   el.classList.remove("hidden");
   var b=$("sayBtn");if(b)b.classList.add("nudge");
  }catch(e){}
@@ -5057,7 +5130,7 @@ function speakTexts(texts,rate,btn,lang,opts){
   /* still flash the button so the tap visibly registers */
   setPlaying(btn,true,playLabel(btn,rate));
   setTimeout(function(){setPlaying(btn,false)},700);
-  showSoundHint(true,lang);listenFallback();return;
+  showSoundHint(true,lang);listenFallback(true);renderVoiceStatus();return;
  }
  pickVoice();
  if(lang==="tw"&&!ttsVoiceTw){
@@ -5097,7 +5170,11 @@ function speakTexts(texts,rate,btn,lang,opts){
   else if(mySeq===ttsSeq)setPlaying(btn,false);
  }
  function fail(){
-  if(finished)return;cleanup();showSoundHint(false,lang);listenFallback();
+  if(finished)return;cleanup();showSoundHint(false,lang);
+  /* auto-play failure may just need a tap: only a manual replay
+     failure (or a definitively missing voice) reveals the text */
+  listenFallback(!!(opts&&opts.manual)||enVoiceKnownMissing());
+  renderVoiceStatus();
  }
  function retryOnce(){
   if(retried){fail();return;}
@@ -5175,7 +5252,7 @@ function speakTexts(texts,rate,btn,lang,opts){
 }
 function speak(text,rate,btn,lang,opts){speakTexts([text],rate,btn,lang,opts);}
 function speakSeq(texts,rate,btn,lang,opts){speakTexts(texts,rate,btn,lang,opts);}
-function speakTw(text,rate,btn){speakTexts([text],rate,btn,"tw");}
+function speakTw(text,rate,btn,opts){speakTexts([text],rate,btn,"tw",opts);}
 /* Unlock speech (and the WebAudio session) inside a user tap. Called on
    every tap until it succeeds, so 開始冒險, a teach card, or any button
    works; a silent non-empty utterance is what WebKit counts as priming. */
@@ -5342,6 +5419,7 @@ function renderMap(){
  renderSavePanel();
  renderHUD();
  renderDateLock();
+ renderVoiceStatus();
 }
 
 /* ---------- teach ---------- */
@@ -5401,8 +5479,8 @@ $("practiceBtn").addEventListener("click",function(){
  if(!(st.locked&&st.reason==="done")){renderMap();return;}
  startAdventure(true);});
 $("soundTestBtn").addEventListener("click",function(){
- sfxClick();
- speak("Hello! Let's go!",0.5,$("soundTestBtn"));
+ sfxClick();pickVoice();renderVoiceStatus();
+ speak("Hello! Let's go!",0.5,$("soundTestBtn"),null,{manual:true});
 });
 
 /* ---------- question builders (listen / speak / read / grammar) ---------- */
@@ -5550,7 +5628,7 @@ function buildReviewInner(q){
 /* ---------- quiz flow ---------- */
 function startQuiz(i,practice){
  practice=true; /* 自己選關一律練習、不計分，不能刷分 */
- cur={levelIdx:i,practice:true,startedDateStr:taipeiTodayStr(),questions:buildQuestions(LEVELS[i],i,{diff:diffOf("en"),plays:SAVE.adventure?SAVE.adventure.plays:0,practice:true}),qi:0,points:0,gems:0,right:0,startedAt:Date.now(),elapsedSec:0,diffState:{},diffFlags:{},
+ cur={levelIdx:i,practice:true,startedDateStr:taipeiTodayStr(),startedAtUtc:Date.now(),questions:buildQuestions(LEVELS[i],i,{diff:diffOf("en"),plays:SAVE.adventure?SAVE.adventure.plays:0,practice:true}),qi:0,points:0,gems:0,right:0,startedAt:Date.now(),elapsedSec:0,diffState:{},diffFlags:{},
   hearts:10,tries:0,combo:0,maxCombo:0,firstRight:0,missed:[],missedKeys:{},reviewLabels:[],
   typed:"",typeTries:0,copyMode:false,typeLocked:false,hintLevel:0,checkedTyped:"",
   skill:{listen:{right:0,total:3},speak:{done:0,total:2},read:{right:0,total:4},write:{right:0,total:3}},
@@ -5586,7 +5664,7 @@ function startSubjectQuiz(key,i,practice){
    }
   }
  });
- cur={subject:key,levelIdx:i,practice:!!practice,startedDateStr:taipeiTodayStr(),questions:shuffle(qs),qi:0,points:0,gems:0,right:0,startedAt:Date.now(),elapsedSec:0,diffState:{},diffFlags:{},
+ cur={subject:key,levelIdx:i,practice:!!practice,startedDateStr:taipeiTodayStr(),startedAtUtc:Date.now(),questions:shuffle(qs),qi:0,points:0,gems:0,right:0,startedAt:Date.now(),elapsedSec:0,diffState:{},diffFlags:{},
   hearts:10,tries:0,combo:0,maxCombo:0,firstRight:0,missed:[],missedKeys:{},reviewLabels:[],
   typed:"",typeTries:0,copyMode:false,typeLocked:false,hintLevel:0,checkedTyped:"",
   skill:{listen:{right:0,total:0},speak:{done:0,total:0},read:{right:0,total:0},write:{right:0,total:0}},
@@ -5963,7 +6041,7 @@ function startAdventureQuiz(info){
   }
   if(q.scored){subjScoredTotal[q.subject]++;maxPoints+=10}
  });
- cur={mode:"adventure",practice:!!info.practice,startedDateStr:taipeiTodayStr(),subject:null,levelIdx:info.en,
+ cur={mode:"adventure",practice:!!info.practice,startedDateStr:taipeiTodayStr(),startedAtUtc:Date.now(),subject:null,levelIdx:info.en,
   enIdx:info.en,zhIdx:info.zh,mathIdx:info.math,
   effZhIdx:(info.effZh!=null?info.effZh:info.zh),
   effMathIdx:(info.effMath!=null?info.effMath:info.math),
@@ -6068,7 +6146,8 @@ function checkTyping(q){
   Array.prototype.forEach.call(document.querySelectorAll(".key,#checkBtn,#hintBtn"),function(b){b.disabled=true});
   if(cur.copyMode){answerCorrect(0,"打對了！把這個拼法記住囉！🌱",q);}
   else{
-   var clean=cur.typeTries===0&&!cur.hintUsed;
+   var clean=cur.typeTries===0&&!cur.hintUsed&&!q.audioRevealed;
+   if(q.audioRevealed&&cur.typeTries===0&&!cur.hintUsed)recordMiss(q);
    noteOutcome(q,clean?"right":"reset");
    answerCorrect(clean?10:5,
     cur.hintUsed&&cur.typeTries===0
@@ -6125,24 +6204,34 @@ document.addEventListener("keydown",function(e){
  else if(e.key==="Backspace"){e.preventDefault();typeKey("back",q)}
  else if(e.key==="Enter"){e.preventDefault();checkTyping(q);}
 });
-/* 跨午夜還沒玩完的計分場：還沒計分過，所以改記新的一天、照常
-   計分（算今天這一場，玩完今天就不能再開第二場計分）；如果今天
-   已經完成過計分場，這場就只能當練習，不能重覆計分。 */
+/* 跨日殘留一律改練習：開始日期（台北日期字串與 UTC 開始時間換算
+   的台北日期，雙重檢查）只要不是今天，這場就改成練習模式並明確
+   提示，不計分、不累積綠寶石，也不會吃掉今天的計分場——玩完回
+   首頁，今天的計分冒險照常開始。同日完成後殘留的場次也一樣。 */
+function runCrossDay(c){
+ if(!c)return false;
+ var today=dateLockState().today;
+ var started=c.startedDateStr||"";
+ var startedUtcDate=c.startedAtUtc?taipeiDateOfUtc(c.startedAtUtc):"";
+ return !!((started&&started!==today)
+  ||(startedUtcDate&&startedUtcDate!==today));
+}
+function crossDayPracticeMsg(){
+ return dateLockState().locked
+  ?"🌙 這是之前還沒玩完的冒險，先改成練習模式玩完，不計分、不累積綠寶石，開心玩就好！今天的冒險已經完成了，明天打開同一個連結自動換新的一場。"
+  :"🌙 這是之前還沒玩完的冒險，先改成練習模式玩完，不計分、不累積綠寶石；玩完回首頁，今天的計分冒險還可以照常開始喔！";
+}
 function crossDayGuard(){
- if(!cur||cur.practice||!cur.startedDateStr)return false;
- var today=taipeiTodayStr();
- if(cur.startedDateStr===today)return false;
- if(cur.mode!=="adventure"){cur.practice=true;saveRunSnapshot();return true;}
- if(SAVE.lastPlayDate&&SAVE.lastPlayDate>=today){
-  cur.practice=true;
-  var b=$("quizBubble");
-  if(b)b.textContent="這場先當練習模式玩完，不計分，開心玩就好！🌱";
-  saveRunSnapshot();
-  return true;
- }
- cur.startedDateStr=today;
+ if(!cur||cur.practice)return false;
+ /* a scored adventure whose day is already done, or any run left
+    over from another day, finishes as practice only */
+ if(!runCrossDay(cur)
+  &&!(cur.mode==="adventure"&&dateLockState().locked))return false;
+ cur.practice=true;cur.crossDayPractice=true;
+ var b=document.getElementById("quizBubble");
+ if(b)b.textContent=crossDayPracticeMsg();
  saveRunSnapshot();
- return false;
+ return true;
 }
 function renderQuestion(){
  stopAllSpeech();
@@ -6268,9 +6357,11 @@ function renderQuestion(){
  }
  $("quizBody").innerHTML=html;
  if($("sayBtn"))$("sayBtn").addEventListener("click",function(){
-  if(q.sayTw)speakTw(q.sayTw,0.5,$("sayBtn"));else speak(q.say,0.5,$("sayBtn"));});
+  if(q.sayTw)speakTw(q.sayTw,0.5,$("sayBtn"),{manual:true});
+  else speak(q.say,0.5,$("sayBtn"),null,{manual:true});});
  if($("slowBtn"))$("slowBtn").addEventListener("click",function(){
-  if(q.sayTw)speakTw(q.sayTw,0.38,$("slowBtn"));else speak(q.say,0.38,$("slowBtn"));});
+  if(q.sayTw)speakTw(q.sayTw,0.38,$("slowBtn"),{manual:true});
+  else speak(q.say,0.38,$("slowBtn"),null,{manual:true});});
  if(q.sayTw){
   /* 本土台語：有台語語音才自動唸一次；沒有就明說請爸爸唸，不硬唸。
      語音還在載入時多等一下再判斷，不誤判成沒有台語語音 */
@@ -6278,7 +6369,8 @@ function renderQuestion(){
   /* 無台語語音：題目卡已顯示請爸爸唸＋台羅拼音，不再加提示框遮選項 */
   else if(!twVoiceKnownMissing())delayedSpeak(q.sayTw,0.5,1200,"tw");
  }else if(q.type.indexOf("listen")===0||q.type==="number"||q.type==="write-dict"||q.type==="readaloud"){
-  if(!ttsOK){showSoundHint(true);listenFallback();}
+  if(!ttsOK||enVoiceKnownMissing()){
+   showSoundHint(true);listenFallback(true);renderVoiceStatus();}
   else delayedSpeak(q.say,0.5,350);
  }
  if(att&&cur.wrongOpts.length){
@@ -6408,8 +6500,11 @@ function choose(btn,q){
  var o=q.opts[parseInt(btn.getAttribute("data-i"),10)];
  if(o.correct){
   btn.classList.add("right");disableOpts();
-  noteOutcome(q,cur.tries===0?"right":"reset");
-  answerCorrect(cur.tries===0?10:5,pick(PRAISE),q);
+  var revealedFirst=!!q.audioRevealed&&cur.tries===0;
+  if(revealedFirst)recordMiss(q);
+  noteOutcome(q,(cur.tries===0&&!revealedFirst)?"right":"reset");
+  answerCorrect((cur.tries===0&&!revealedFirst)?10:5,
+   revealedFirst?"答對了！這題先看文字完成，下次有聲音再聽一次喔！🌱":pick(PRAISE),q);
  }else{
   btn.classList.add("wrong");btn.disabled=true;cur.tries++;cur.combo=0;
   cur.wrongOpts=cur.wrongOpts||[];
@@ -6447,7 +6542,8 @@ function answerCorrect(points,msg,q){
  var scoredWin=!!(q&&q.scored&&!cur.copyMode);
  /* 第一次就答對＝征服，之後永遠不再出現；複習題答對累計兩次畢業。
     溫和重考（不計分）第一次答對也算複習答對一次。 */
- var firstTryQ=q?(isWrite(q)?(cur.typeTries===0&&!cur.hintUsed):cur.tries===0):false;
+ var firstTryQ=q&&!q.audioRevealed
+  ?(isWrite(q)?(cur.typeTries===0&&!cur.hintUsed):cur.tries===0):false;
  if(q&&firstTryQ&&(scoredWin||q.skill==="review"))
   recordOutcome(q,"right");
  var bonus=0;
@@ -6555,7 +6651,9 @@ function finishPractice(){
   +"練習不計分、不累積綠寶石和場數，進度維持原樣（💎 "+totalGems+"・冒險 "
   +(SAVE.adventure?SAVE.adventure.plays:0)+" 場）。<br>"
   +"⏱ 用時 "+fmtElapsed(elapsed)+"（慢慢想也沒關係）・練習分數 "+score+" 分<br>"
-  +"今天還可以再練習；明天打開同一個連結，就會自動換新的一場冒險！";
+  +(dateLockState().locked
+   ?"今天還可以再練習；明天打開同一個連結，就會自動換新的一場冒險！"
+   :"今天的計分冒險還沒玩，回首頁按「開始冒險」就可以玩今天這一場！");
  setResultShareVisible(false);
  if(isAdv){
   var subjCls={zh:"sk-speak",en:"sk-read",math:"sk-listen",sci:"sk-read",soc:"sk-write",
@@ -7018,6 +7116,7 @@ $("resetYes").addEventListener("click",function(){
  /* 重置不能重刷計分：保留今天已完成紀錄與未傳成績提醒 */
  var today=taipeiTodayStr();
  var keepDone=SAVE.lastPlayDate&&SAVE.lastPlayDate>=today?SAVE.lastPlayDate:"";
+ var keepDoneAtUtc=keepDone?(SAVE.lastPlayAtUtc||0):0;
  try{localStorage.removeItem(SAVE_KEY);localStorage.removeItem(SAVE_BACKUP_KEY);
   localStorage.removeItem(SAVE_CORRUPT_KEY);}catch(e){}
  /* reset must not be undone by the second layer or by in-memory
@@ -7032,7 +7131,10 @@ $("resetYes").addEventListener("click",function(){
  unlocked=1;doneLevels={};totalGems=0;totalStars=0;totalXP=0;cur=null;lastResultText="";
  /* 重置只清掉這台多玩的進度，立刻回到遊戲內建基準（不會變成 0） */
  applyBaselineProgress();
- if(keepDone&&SAVE.lastPlayDate<keepDone){SAVE.lastPlayDate=keepDone;persist();}
+ if(keepDone&&(SAVE.lastPlayDate<keepDone||(SAVE.lastPlayAtUtc||0)<keepDoneAtUtc)){
+  if(SAVE.lastPlayDate<keepDone)SAVE.lastPlayDate=keepDone;
+  if((SAVE.lastPlayAtUtc||0)<keepDoneAtUtc)SAVE.lastPlayAtUtc=keepDoneAtUtc;
+  persist();}
  $("resetModal").classList.add("hidden");refreshModalLock();
  show("screen-home");renderMap();
 });
@@ -7268,18 +7370,34 @@ function encodeProgress(save){
  var b64=btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
  return "YR8-"+b64;
 }
+var lastDecodeError="";
+function decodeFail(reason){lastDecodeError=reason;return null}
 function decodeProgress(text){
- if(!text)return null;
+ if(!text){lastDecodeError="沒有貼上備份碼";return null}
  var s=String(text),matches=[],re=/YR([12345678])-([A-Za-z0-9_-]+)/g,m;
  while((m=re.exec(s)))matches.push(m);
+ if(!matches.length){
+  /* a code copied out of LINE may arrive split across lines; rejoin it */
+  var joined0=s.replace(/([A-Za-z0-9_-])\s+(?=[A-Za-z0-9_-])/g,"$1");
+  if(joined0!==s&&/YR[12345678]-/.test(joined0))return decodeProgress(joined0);
+  lastDecodeError="找不到 YR 開頭的備份碼，請貼上整串備份碼（或整段成績訊息）";
+  return null;
+ }
  /* pasting several of dad's messages at once: the newest code is last */
+ var newestReason="";
  for(var i=matches.length-1;i>=0;i--){
   var d=decodeProgressMatch(matches[i]);
-  if(d)return d;
+  if(d){lastDecodeError="";return d}
+  if(i===matches.length-1)newestReason=lastDecodeError;
  }
  /* a code copied out of LINE may arrive split across lines; rejoin it */
  var joined=s.replace(/([A-Za-z0-9_-])\s+(?=[A-Za-z0-9_-])/g,"$1");
- if(joined!==s)return decodeProgress(joined);
+ if(joined!==s){
+  var dj=decodeProgress(joined);
+  if(dj)return dj;
+ }
+ lastDecodeError=newestReason||lastDecodeError
+  ||"備份碼內容不完整或格式不對";
  return null;
 }
 function decodeProgressMatch(m){
@@ -7287,14 +7405,14 @@ function decodeProgressMatch(m){
  var b64=m[2].replace(/-/g,"+").replace(/_/g,"/");
  while(b64.length%4)b64+="=";
  var bin;
- try{bin=atob(b64)}catch(e){return null}
+ try{bin=atob(b64)}catch(e){return decodeFail("備份碼字元不完整或貼錯了")}
  var bytes=[];for(var i=0;i<bin.length;i++)bytes.push(bin.charCodeAt(i)&255);
- if(bytes.length<10)return null;
+ if(bytes.length<10)return decodeFail("備份碼太短，可能沒有複製完整");
  var payload=bytes.slice(0,bytes.length-2);
  var crc=((bytes[bytes.length-2]<<8)|bytes[bytes.length-1])&0xFFFF;
- if(crc16(payload)!==crc)return null;
+ if(crc16(payload)!==crc)return decodeFail("備份碼檢查碼對不上，可能少複製了字，或中途被改動");
  if(codeVer>=7){
-  try{payload=rleDecompress(payload);}catch(e){return null}
+  try{payload=rleDecompress(payload);}catch(e){return decodeFail("備份碼內容損壞，解不開")}
  }
  var pos=0,totalBits=payload.length*8;
  function r(len){
@@ -7306,24 +7424,24 @@ function decodeProgressMatch(m){
  var wordList=codeVer>=5?ALL_WORDS:LEGACY_ALL_WORDS;
  var idxBits=codeVer>=5?11:7;
  try{
-  if(r(4)!==codeVer)return null;
+  if(r(4)!==codeVer)return decodeFail("備份碼版本對不上");
   var unlockedLv=r(4);
-  if(unlockedLv<1||unlockedLv>LEVELS.length)return null;
+  if(unlockedLv<1||unlockedLv>LEVELS.length)return decodeFail("備份碼內容不完整或格式不對");
   var best={};
   for(var lv=0;lv<LEVELS.length;lv++){
    var stars=r(2),score=r(7);
-   if(score>100)return null;
+   if(score>100)return decodeFail("備份碼內容不完整或格式不對");
    if(stars>0||score>0)best[lv]={stars:stars,score:score};
   }
   var gems=r(20),starsTotal=r(10),xp=r(20);
   var learned=[];
   wordList.forEach(function(en){if(r(1))learned.push(en)});
   var mCount=r(7);
-  if(mCount>wordList.length)return null;
+  if(mCount>wordList.length)return decodeFail("備份碼內容不完整或格式不對");
   var mistakes=[],seen={};
   for(var k=0;k<mCount;k++){
    var idx=r(idxBits),count=r(4);
-   if(idx>=wordList.length||count<1)return null;
+   if(idx>=wordList.length||count<1)return decodeFail("備份碼內容不完整或格式不對");
    var en=wordList[idx];
    if(seen[en]){mistakes.forEach(function(x){if(x.en===en)x.count=Math.max(x.count,count)})}
    else{seen[en]=true;mistakes.push({en:en,count:count})}
@@ -7348,38 +7466,38 @@ function decodeProgressMatch(m){
   var adventure={plays:0,best:0},adventureReview=[],extra=blankExtra();
   if(codeVer>=3){
    adventure.plays=r(14);adventure.best=r(7);
-   if(adventure.best>100)return null;
+   if(adventure.best>100)return decodeFail("備份碼內容不完整或格式不對");
    if(codeVer>=4){
     for(var ek=0;ek<EXTRA_KEYS.length;ek++){
      var er=r(14),et=r(14);
-     if(er>et)return null;
+     if(er>et)return decodeFail("備份碼內容不完整或格式不對");
      extra[EXTRA_KEYS[ek]]={right:er,total:et};
     }
    }
    var qCount=r(5);
-   if(qCount>24)return null;
+   if(qCount>24)return decodeFail("備份碼內容不完整或格式不對");
    var seenQ={};
    var kindByNum={2:"zh",3:"math",4:"sci",5:"soc",6:"health",7:"art",8:"life",9:"local"};
    for(var qi2=0;qi2<qCount;qi2++){
     var kind=r(codeVer>=4?4:2),entry=null;
     if(kind===0){
      var wIdx=r(idxBits),wLv=r(4);
-     if(wIdx>=wordList.length||wLv>=LEVELS.length)return null;
+     if(wIdx>=wordList.length||wLv>=LEVELS.length)return decodeFail("備份碼內容不完整或格式不對");
      entry={subject:"en",word:wordList[wIdx],level:wLv,type:"write-zh"};
     }else if(kind===1){
      var eLv=r(4),eGrammar=r(1);
-     if(eLv>=LEVELS.length)return null;
+     if(eLv>=LEVELS.length)return decodeFail("備份碼內容不完整或格式不對");
      entry={subject:"en",word:"",level:eLv,type:eGrammar?"grammar":"passage"};
     }else if(kind===2||kind===3){
      var sKey=kindByNum[kind],sLv=r(3),sQi=r(4);
      var sLvls=sKey==="zh"?ZH_LEVELS:MATH_LEVELS;
-     if(sLv>=sLvls.length||sQi>=sLvls[sLv].qs.length)return null;
+     if(sLv>=sLvls.length||sQi>=sLvls[sLv].qs.length)return decodeFail("備份碼內容不完整或格式不對");
      entry={subject:sKey,level:sLv,qi:sQi};
     }else if(codeVer>=4&&kindByNum[kind]){
      var xKey=kindByNum[kind],xQi=r(5);
-     if(xQi>=EXTRA_BANKS[xKey].qs.length)return null;
+     if(xQi>=EXTRA_BANKS[xKey].qs.length)return decodeFail("備份碼內容不完整或格式不對");
      entry={subject:xKey,level:0,qi:xQi};
-    }else return null;
+    }else return decodeFail("備份碼內容不完整或格式不對");
     entry=parseReviewEntry(entry,{diff:blankDiff(),qhist:{done:{},gen:{},ck:{}}})||entry;
     var rk2=reviewKeyOf(entry);
     if(!seenQ[rk2]){seenQ[rk2]=true;adventureReview.push(entry)}
@@ -7503,16 +7621,16 @@ function decodeProgressMatch(m){
     if(atMin)adventureReview[ai2].at=atMin*60000;
    }
   }
-  if(totalBits-pos>=8)return null;   /* trailing garbage / truncation guard */
+  if(totalBits-pos>=8)return decodeFail("備份碼後面多了不完整的內容，可能貼到兩串混在一起，或沒有複製完整");   /* trailing garbage / truncation guard */
   var skills={listen:{right:nums[0],total:nums[1]},speak:{done:nums[2],total:nums[3]},
    read:{right:nums[4],total:nums[5]},write:{right:nums[6],total:nums[7]}};
   if(skills.listen.right>skills.listen.total||skills.speak.done>skills.speak.total||
-     skills.read.right>skills.read.total||skills.write.right>skills.write.total)return null;
+     skills.read.right>skills.read.total||skills.write.right>skills.write.total)return decodeFail("備份碼內容不完整或格式不對");
   return{unlocked:unlockedLv,best:best,gems:gems,stars:starsTotal,xp:xp,
    learned:learned,mistakes:mistakes,skills:skills,zh:subjects.zh,math:subjects.math,
    extra:extra,adventure:adventure,adventureReview:adventureReview,
    diff:diff,diffStreak:diffStreak,lastPlayDate:lastPlayDate,qhist:qhist};
- }catch(e){return null}
+ }catch(e){return decodeFail("備份碼內容不完整，讀到一半就結束了")}
 }
 function mergeProgress(inc,incAtFallback){
  /* union / max merge: never downgrades this device */
@@ -7607,6 +7725,12 @@ function mergeProgress(inc,incAtFallback){
  /* 每天自動換場：還原取較晚的完成日期，舊備份不讓今天的完成紀錄倒退 */
  if(inc.lastPlayDate&&(!SAVE.lastPlayDate||inc.lastPlayDate>SAVE.lastPlayDate))
   SAVE.lastPlayDate=inc.lastPlayDate;
+ /* UTC completion timestamp merges by max too; a backup code only
+    carries the date, so derive a midday-Taipei timestamp from it —
+    enough for the double check, never newer than a real timestamp */
+ var incUtc=inc.lastPlayAtUtc
+  ||(inc.lastPlayDate?Date.parse(inc.lastPlayDate+"T12:00:00+08:00"):0);
+ if(incUtc>(SAVE.lastPlayAtUtc||0))SAVE.lastPlayAtUtc=incUtc;
  doneLevels={};
  Object.keys(SAVE.best).forEach(function(k){
   if(SAVE.best[k].stars>0)doneLevels[k]=SAVE.best[k].stars});
@@ -7627,7 +7751,7 @@ function progressSummary(save){
    return a+((save.extra&&save.extra[k]&&save.extra[k].total)||0)},0),
   plays:save.adventure?(save.adventure.plays||0):0,
   doneQ:save.qhist&&save.qhist.done?Object.keys(save.qhist.done).filter(function(qid){return !/:speak$|:readaloud$/.test(qid)&&qid.indexOf("gen:en-color-speak:")!==0&&qid.indexOf("gen:en-sent-speak:")!==0}).length:0,
-  lastPlayDate:save.lastPlayDate||"",
+  lastPlayDate:save.lastPlayDate||"",lastPlayAtUtc:save.lastPlayAtUtc||0,
   review:(save.adventureReview||[]).length};
 }
 
@@ -7650,13 +7774,19 @@ var BASELINE_CODE="YR8-BISl-SlghAAKFbAQACHfgAAAAeDEABQCCcQAMADAAwAMAFABgAIADTydr
 /* YR8 備份碼已完整帶已學 12 字（含學校顏色字），不用再手補 */
 var BASELINE_LEARNED_EXTRA=[];
 var BASELINE_LAST_PLAY_DATE="2026-12-25";
+var baselineDecodeError="";
 function applyBaselineProgress(){
  var inc=null;
  try{inc=decodeProgress(BASELINE_CODE);}catch(e){inc=null;}
- if(!inc)return false;
+ if(!inc){
+  baselineDecodeError=lastDecodeError||"內建基準備份碼解不開";
+  return false;
+ }
+ baselineDecodeError="";
  BASELINE_LEARNED_EXTRA.forEach(function(en){
   if(inc.learned.indexOf(en)<0)inc.learned.push(en)});
  inc.lastPlayDate=BASELINE_LAST_PLAY_DATE;
+ inc.lastPlayAtUtc=Date.parse(BASELINE_LAST_PLAY_DATE+"T23:59:59+08:00");
  /* baseline entries carry no outcome stamps; they reflect play up to
     the baseline date, so stamp them then — any device outcome after
     that (e.g. a wrong answer resetting wins) is newer and wins */
@@ -7879,7 +8009,7 @@ function qrMatrix(text){
 /* SYNC-CORE-END */
 
 /* ---------- sync UI ---------- */
-var pendingImport=null,pendingFromHash=false;
+var pendingImport=null,pendingFromHash=false,pendingBeforeSummary=null;
 function currentSaveSnapshot(){
  SAVE.unlocked=unlocked;SAVE.gems=totalGems;SAVE.stars=totalStars;SAVE.xp=totalXP;
  return SAVE;
@@ -7954,23 +8084,55 @@ function cleanHashCode(raw){
 }
 function askMergeImport(inc,fromHash){
  pendingImport=inc;pendingFromHash=!!fromHash;
- var a=progressSummary(currentSaveSnapshot()),b=progressSummary(inc);
+ var snap=currentSaveSnapshot();
+ var a=progressSummary(snap),b=progressSummary(inc);
+ pendingBeforeSummary=a;
  var incomingOlder=b.done<=a.done&&b.zhDone<=a.zhDone&&b.mathDone<=a.mathDone
   &&b.learned<=a.learned&&b.gems<=a.gems&&b.plays<=a.plays&&b.extraTotal<=a.extraTotal;
+ /* predicted merged summary: max / union, so progress never regresses */
+ var learnedUnion={};
+ (snap.learned||[]).concat(inc.learned||[]).forEach(function(en){learnedUnion[en]=1});
+ function doneQKeys(save){
+  var out={};
+  Object.keys((save.qhist&&save.qhist.done)||{}).forEach(function(qid){
+   if(!/:speak$|:readaloud$/.test(qid)
+    &&qid.indexOf("gen:en-color-speak:")!==0
+    &&qid.indexOf("gen:en-sent-speak:")!==0)out[qid]=1;});
+  return out;
+ }
+ var doneUnion=doneQKeys(snap),incDone=doneQKeys(inc);
+ Object.keys(incDone).forEach(function(k){doneUnion[k]=1});
+ var reviewUnion={};
+ (snap.adventureReview||[]).concat(inc.adventureReview||[]).forEach(function(r){
+  var k=r.qid||"";
+  if(!k){try{k=reviewKeyOf(r)||""}catch(e){k=""}}
+  if(k&&!doneUnion[k])reviewUnion[k]=1;});
+ var mergedDate=a.lastPlayDate>b.lastPlayDate?a.lastPlayDate:b.lastPlayDate;
  $("syncSummary").innerHTML=
-  "這台目前：英文完成 "+a.done+" 關（解鎖到第 "+a.unlocked+" 關）・國語完成 "+a.zhDone+" 關・數學完成 "+a.mathDone+" 關・冒險 "+a.plays+" 場・已學 <b>"+a.learned+"</b> 個單字・💎 "+a.gems+"<br>"
-  +"要還原進來的備份：英文完成 "+b.done+" 關（解鎖到第 "+b.unlocked+" 關）・國語完成 "+b.zhDone+" 關・數學完成 "+b.mathDone+" 關・冒險 "+b.plays+" 場・已學 <b>"+b.learned+"</b> 個單字・💎 "+b.gems
+  "合併前・這台目前：英文完成 "+a.done+" 關（解鎖到第 "+a.unlocked+" 關）・國語完成 "+a.zhDone+" 關・數學完成 "+a.mathDone+" 關・冒險 "+a.plays+" 場・已學 <b>"+a.learned+"</b> 個單字・💎 "+a.gems+"・★ "+a.stars
+  +(a.lastPlayDate?"・最後完成冒險 "+a.lastPlayDate:"")+"<br>"
+  +"要還原進來的備份：英文完成 "+b.done+" 關（解鎖到第 "+b.unlocked+" 關）・國語完成 "+b.zhDone+" 關・數學完成 "+b.mathDone+" 關・冒險 "+b.plays+" 場・已學 <b>"+b.learned+"</b> 個單字・💎 "+b.gems+"・★ "+b.stars
   +"・待複習錯字 "+b.mistakes+" 個・待複習錯題 "+b.review+" 題・已征服 "+b.doneQ+" 題（不重覆出題）"
-  +(b.lastPlayDate?"・最後完成冒險 "+b.lastPlayDate:"")
+  +(b.lastPlayDate?"・最後完成冒險 "+b.lastPlayDate:"")+"<br>"
+  +"<b>合併後預計（取較高／聯集，絕不倒退）：冒險 "+Math.max(a.plays,b.plays)
+  +" 場・已學 "+Object.keys(learnedUnion).length+" 個單字・💎 "+Math.max(a.gems,b.gems)
+  +"・★ "+Math.max(a.stars,b.stars)+"・已征服 "+Object.keys(doneUnion).length
+  +" 題・待複習約 "+Object.keys(reviewUnion).length+" 題"
+  +(mergedDate?"・最後完成冒險 "+mergedDate:"")+"</b>"
   +(incomingOlder
    ?"<br><b>提醒：這份備份看起來比這台目前的進度舊。</b>還原後會保留這台較高的進度、只補上備份裡有的部分，<b>不會倒退</b>；如果這不是你要的最新備份，可以按「先不要」，改貼爸爸最新一則成績訊息裡的備份碼。"
    :"");
  $("syncConfirmModal").classList.remove("hidden");refreshModalLock();
 }
 function tryImportFromText(text,fromHash){
+ var before=progressSummary(currentSaveSnapshot());
  var inc=decodeProgress(text);
  if(!inc){
-  setSyncStatus("這串備份碼好像不完整或貼錯了，請重新複製整串（YR8- 開頭，舊版 YR7-／YR6-／YR5-／YR4-／YR3-／YR2-／YR1- 也可以；整段成績訊息一起貼也行）再貼一次喔。","err");
+  setSyncStatus("❌ 還原失敗："+(lastDecodeError||"備份碼解不開")
+   +"。這台目前的進度完全保留、沒有被改動（冒險 "+before.plays+" 場・💎 "+before.gems
+   +"・已學 "+before.learned+" 個單字"
+   +(before.lastPlayDate?"・最後完成冒險 "+before.lastPlayDate:"")
+   +"）。請重新複製整串備份碼（YR8- 開頭，舊版 YR7-／YR6-／YR5-／YR4-／YR3-／YR2-／YR1- 也可以；整段成績訊息一起貼也行）再貼一次喔。","err");
   /* the status line sits at the modal foot; bring the error into view */
   var st=$("syncStatus");if(st&&st.scrollIntoView)st.scrollIntoView({block:"center"});
   return false;
@@ -8005,8 +8167,10 @@ $("importCodeBtn").addEventListener("click",function(){
  sfxClick();tryImportFromText($("syncCodeIn").value,false)});
 $("syncConfirmYes").addEventListener("click",function(){
  if(!pendingImport)return;
+ var beforeMerge=pendingBeforeSummary
+  ||progressSummary(currentSaveSnapshot());
  mergeProgress(pendingImport);
- pendingImport=null;
+ pendingImport=null;pendingBeforeSummary=null;
  $("syncConfirmModal").classList.add("hidden");refreshModalLock();
  if(pendingFromHash)clearSyncHash();
  pendingFromHash=false;
@@ -8014,7 +8178,11 @@ $("syncConfirmYes").addEventListener("click",function(){
  renderMap();
  refreshSyncCode();
  updateLineLinks();
- var summary="✅ 還原成功！英文完成 "+Object.keys(doneLevels).length+" 關（解鎖到第 "+unlocked+" 關）、國語完成 "+subjectDone("zh")
+ var afterMerge=progressSummary(currentSaveSnapshot());
+ var summary="✅ 還原成功！合併前：冒險 "+beforeMerge.plays+" 場・💎 "+beforeMerge.gems
+  +"・已學 "+beforeMerge.learned+" 個單字 → 合併後：冒險 "+afterMerge.plays
+  +" 場・💎 "+afterMerge.gems+"・已學 "+afterMerge.learned+" 個單字（取較高／聯集，沒有倒退）。"
+  +"英文完成 "+Object.keys(doneLevels).length+" 關（解鎖到第 "+unlocked+" 關）、國語完成 "+subjectDone("zh")
   +" 關、數學完成 "+subjectDone("math")+" 關、冒險完成 "+(SAVE.adventure?SAVE.adventure.plays:0)
   +" 場、累積 "+SAVE.learned.length+" 個單字、💎 綠寶石 "+totalGems+"、★ 經驗星 "+totalStars
   +"、待複習錯題 "+(SAVE.adventureReview?SAVE.adventureReview.length:0)+" 題。進度都回來了，接著玩吧！";
@@ -8031,7 +8199,7 @@ $("syncConfirmYes").addEventListener("click",function(){
 });
 $("syncConfirmNo").addEventListener("click",function(){
  sfxClick();
- pendingImport=null;
+ pendingImport=null;pendingBeforeSummary=null;
  $("syncConfirmModal").classList.add("hidden");refreshModalLock();
  if(pendingFromHash)clearSyncHash();
  pendingFromHash=false;
@@ -8044,7 +8212,15 @@ document.addEventListener("keydown",function(e){
  else if(!$("syncModal").classList.contains("hidden"))closeSync();
  else if(!$("resetModal").classList.contains("hidden"))$("resetNo").click();
 });
-var lastRestoredCode="";
+var lastRestoredCode="",lastFailedCode="";
+function showDecodeFailurePreserved(){
+ var a=progressSummary(currentSaveSnapshot());
+ var msg="❌ 連結裡的備份碼還原失敗："+(lastDecodeError||"備份碼解不開")
+  +"。這台目前的進度完全保留、沒有被改動（冒險 "+a.plays+" 場・💎 "+a.gems
+  +"・已學 "+a.learned+" 個單字）。請爸爸重新傳最新連結或備份碼，或在首頁「還原進度」貼上整串備份碼。";
+ if(!cur)$("bubble").textContent=msg;
+ setShareStatus("homeShareStatus",msg);
+}
 function checkHashSync(){
  /* Progress normally comes from the built-in baseline (see
     applyBaselineProgress): the public link redirect strips URL
@@ -8054,16 +8230,21 @@ function checkHashSync(){
     (?restore=YR7-...). Merge takes the higher side, so re-tapping an
     old link never downgrades or double-counts progress, and an unsent
     score report is left untouched. A truncated/garbled code decodes
-    to null and is ignored quietly. */
+    to null and is reported explicitly, local progress preserved. */
  var cleaned=cleanHashCode(String(location.hash||"").replace(/^#/,""))
   +"&"+cleanHashCode(String(location.search||"").replace(/^\?/,""));
  var syncM=cleaned.match(/(?:^|&)sync=(YR[12345678]-[A-Za-z0-9_-]+)/);
  if(syncM){
-  /* legacy parent-initiated link import: keep the confirm step, but a
-     broken code is ignored quietly instead of scaring the kid */
+  /* legacy parent-initiated link import: keep the confirm step;
+     a broken code is reported explicitly, local progress preserved */
   var incSync=null;
   try{incSync=decodeProgress(syncM[1]);}catch(e){incSync=null;}
-  if(!incSync){clearSyncHash();return null;}
+  if(!incSync){
+   clearSyncHash();
+   if(lastFailedCode!==syncM[1]){
+    lastFailedCode=syncM[1];showDecodeFailurePreserved();}
+   return null;
+  }
   $("syncModal").classList.remove("hidden");refreshModalLock();
   refreshSyncCode();
   askMergeImport(incSync,true);
@@ -8075,7 +8256,11 @@ function checkHashSync(){
  if(m[1]===lastRestoredCode)return "restored";
  var inc=null;
  try{inc=decodeProgress(m[1]);}catch(e){inc=null;}
- if(!inc)return null;
+ if(!inc){
+  if(lastFailedCode!==m[1]){
+   lastFailedCode=m[1];showDecodeFailurePreserved();}
+  return null;
+ }
  try{
   mergeProgress(inc);
   lastRestoredCode=m[1];
@@ -8104,15 +8289,25 @@ document.addEventListener("visibilitychange",function(){
    網址若還帶著舊備份碼，checkHashSync 會再合併一次（取較高）。 */
 applyBaselineProgress();
 renderMap();
+if(baselineDecodeError){
+ var baseFailMsg="⚠️ 遊戲內建基準進度讀取失敗（"+baselineDecodeError
+  +"），這台目前的進度完全保留、沒有被改動（冒險 "
+  +(SAVE.adventure?SAVE.adventure.plays:0)+" 場・💎 "+totalGems
+  +"・已學 "+SAVE.learned.length+" 個單字）。請爸爸確認遊戲版本，或用「還原進度」貼上最新備份碼。";
+ $("bubble").textContent=baseFailMsg;
+ setShareStatus("homeShareStatus",baseFailMsg);
+}
 var hashRestoreResult=checkHashSync();
 if(hashRestoreResult!=="modal"&&restoreRunSnapshot()&&cur){
  var lockNow=dateLockState();
  if(cur.mode!=="adventure")cur.practice=true;
- if(!cur.practice&&lockNow.locked){
-  /* 今天已完成計分場：殘留場次接回來改練習模式，不重覆計分；
-     昨天沒玩完的計分場還沒計分，照常接回算今天這一場 */
-  cur.practice=true;
-  $("quizBubble").textContent="這場先當練習模式玩完，不計分，開心玩就好！🌱";
+ if(!cur.practice&&(lockNow.locked||runCrossDay(cur))){
+  /* 跨日殘留或今天已完成計分場：接回來改練習模式並明確提示，
+     不重覆計分，也不吃掉今天的計分場 */
+  cur.practice=true;cur.crossDayPractice=true;
+  $("quizBubble").textContent=crossDayPracticeMsg();
+ }else if(cur.crossDayPractice){
+  $("quizBubble").textContent=crossDayPracticeMsg();
  }else{
  $("quizBubble").textContent=hashRestoreResult==="restored"
   ?"歡迎回來！進度接回來囉，剛剛那場冒險繼續加油！💪"
