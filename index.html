@@ -821,7 +821,26 @@ var VOCAB_EXAMPLE_FIX={
  share:"Share your toys with friends.",join:"Join us, please.",
  learn:"I learn English every day.",practice:"I practice every day.",
  hide:"The cat can hide in the box.",watch:"I watch TV with my family.",
- wait:"Wait for me, please.",look:"Look at the bird."};
+ wait:"Wait for me, please.",look:"Look at the bird.",
+ /* 99分版補齊人物／時間／抽象名詞自然例句 */
+ minute:"Wait one minute, please.",second:"One minute has sixty seconds.",
+ holiday:"We have fun on a holiday.",weekend:"I play at the park on the weekend.",
+ birthday:"Happy birthday to you!",neighbor:"My neighbor is very kind.",
+ visitor:"We have a visitor today.",guest:"Welcome, our dear guest!",
+ stranger:"Do not go with a stranger.",parent:"Ask your parent for help.",
+ doctor:"The doctor helps sick people.",nurse:"The nurse is very kind.",
+ classmate:"He is my good classmate.",student:"I am a good student.",
+ grade:"I am in grade three.",rule:"Follow the class rule.",
+ prize:"She won a nice prize.",club:"I join the art club.",
+ team:"We are on the same team.",group:"Work together in a group.",
+ world:"The world is big and wonderful.",place:"This park is a nice place.",
+ corner:"The shop is on the corner.",center:"Put the book in the center.",
+ message:"I send a message to Dad.",email:"Dad reads his email every morning.",
+ artist:"The artist draws nice pictures.",writer:"The writer makes fun stories.",
+ officer:"The officer helps keep us safe.",firefighter:"The firefighter is very brave.",
+ mailman:"The mailman brings our letters.",baker:"The baker makes fresh bread.",
+ scientist:"The scientist studies nature.",engineer:"The engineer builds a bridge.",
+ pilot:"The pilot flies a big plane.",story:"Tell me a fun story."};
 function articleOf(en){
  if(/^(hour|honest|heir)/.test(en))return "an ";
  if(/^(uni|use|user|euro|one)/.test(en))return "a ";
@@ -1519,7 +1538,7 @@ function conqueredCount(){
 }
 /* generated questions must never duplicate a bank question's content,
    or the bank twin could show up later as a repeat */
-var BANK_CK={};
+var BANK_CK={},LOCAL_BANK_WORDS={};
 (function(){
  function addCk(subject,type,prompt,big,passage,say,correct){
   /* 8 fields, exactly like contentKey (trailing word field empty for
@@ -1532,7 +1551,8 @@ var BANK_CK={};
  MATH_LEVELS.forEach(function(lv){lv.qs.forEach(function(q){
   addCk("math","choice",q.prompt,q.big,q.passage,"",q.correct);});});
  EXTRA_KEYS.forEach(function(k){EXTRA_BANKS[k].qs.forEach(function(q){
-  addCk(k,"choice",q.prompt,q.big,q.passage,"",q.correct);});});
+  addCk(k,"choice",q.prompt,q.big,q.passage,"",q.correct);
+  if(k==="local"&&q.sayTw)LOCAL_BANK_WORDS[q.sayTw+"|"+(q.twShowRoman?"m":"s")]=1;});});
  GRAMMAR_BANKS_ALL.forEach(function(bank){bank.forEach(function(it){
   addCk("en","grammar","選一個正確的方塊放進句子裡",it.big,"",it.say,it.a);});});
  EN_LONG_PASSAGES.forEach(function(p){p.qs.forEach(function(pq){
@@ -1963,12 +1983,24 @@ function genMathLogic(seed,tier){
   return genChoice("邏輯推理","🧩 邏輯推理",prompt,ans,
    [pair[0],"🟢","🟡"],explain,rand);
  }else if(s[0]===7){
-  a=11+s[1]*2;b=a+2+(s[2]%5)*2;
-  prompt="比 "+a+" 大的下一個奇數是幾？";
-  ans=a+2;
-  explain="奇數是 1、3、5、7…，"+a+" 的下一個奇數是 "+ans+"。";
-  return genChoice("邏輯推理","🧩 邏輯推理",prompt,ans,
-   [a+1,a+3,a-2],explain,rand);
+  var modeOE=s[2]%4,baseO=11+s[1]*2,baseE=12+s[1]*2;
+  if(modeOE===0){
+   prompt="比 "+baseO+" 大的下一個奇數是幾？";ans=baseO+2;
+   explain="奇數每次相差 2，"+baseO+" 的下一個奇數是 "+ans+"。";
+   return genChoice("邏輯推理","🧩 邏輯推理",prompt,ans,[baseO+1,baseO+3,baseO-2],explain,rand);
+  }else if(modeOE===1){
+   prompt="比 "+baseO+" 小的上一個奇數是幾？";ans=baseO-2;
+   explain="奇數每次相差 2，"+baseO+" 的上一個奇數是 "+ans+"。";
+   return genChoice("邏輯推理","🧩 邏輯推理",prompt,ans,[baseO-1,baseO-3,baseO+2],explain,rand);
+  }else if(modeOE===2){
+   prompt="比 "+baseE+" 大的下一個偶數是幾？";ans=baseE+2;
+   explain="偶數每次相差 2，"+baseE+" 的下一個偶數是 "+ans+"。";
+   return genChoice("邏輯推理","🧩 邏輯推理",prompt,ans,[baseE+1,baseE+3,baseE-2],explain,rand);
+  }else{
+   prompt="比 "+baseE+" 小的上一個偶數是幾？";ans=baseE-2;
+   explain="偶數每次相差 2，"+baseE+" 的上一個偶數是 "+ans+"。";
+   return genChoice("邏輯推理","🧩 邏輯推理",prompt,ans,[baseE-1,baseE-3,baseE+2],explain,rand);
+  }
  }else{
   var names=["甲","乙","丙"],order=decodeSlots(seed>>3,[6])[0];
   var perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],p=perms[order];
@@ -2598,11 +2630,14 @@ function genSci(seed,tier){
  }
  if(s[0]===2){
   var p=SCI_PLANTS[s[1]%SCI_PLANTS.length];
-  var needs=["陽光","水","空氣"],need=needs[s[1]%3];
-  return genChoice("植物","🌱 植物",p[0]+"生長需要"+need+"嗎？",
-   "需要，植物生長需要陽光、水和空氣",
-   ["不需要，只要土就好","不需要，植物自己會製造一切","不需要，澆水就夠了"],
-   "植物生長需要陽光、水和空氣，"+p[0]+"也不例外。",rand,{pic:p[1]});
+  var conds=[["陽光",true],["水",true],["空氣",true],["汽水",false],["塑膠",false],["玩具",false]];
+  var cd=conds[(s[1]+Math.floor(seed/9))%conds.length];
+  return genChoice("植物","🌱 植物",p[0]+"生長需要"+cd[0]+"嗎？",
+   cd[1]?"需要，植物生長需要陽光、水和空氣":"不需要，植物生長需要的是陽光、水和空氣",
+   cd[1]?["不需要，只要土就好","不需要，植物自己會製造一切","不需要，澆水就夠了"]
+        :["需要，沒有"+cd[0]+"就長不大","需要，每天都要加很多"+cd[0],"需要，"+cd[0]+"可以代替陽光"],
+   cd[1]?("植物生長需要陽光、水和空氣，"+p[0]+"也不例外。")
+        :("植物生長需要陽光、水和空氣，不需要"+cd[0]+"。"),rand,{pic:p[1]});
  }
  if(s[0]===3){
   var states=[["冰塊放在桌上","水（融化）"],["水加熱慢慢變少","看不見的水蒸氣（蒸發）"],
@@ -2744,15 +2779,27 @@ function genSoc(seed,tier){
  }
  if(s[0]===6){
   var p2=SOC_PLACES[s[1]%SOC_PLACES.length];
+  var alsoP=SOC_ALSO[p2[0]]||[],wrongsP=[];
+  for(var pi2=1;pi2<SOC_PLACES.length&&wrongsP.length<3;pi2++){
+   var candP=SOC_PLACES[(s[1]+pi2*3)%SOC_PLACES.length];
+   if(candP[0]!==p2[0]&&alsoP.indexOf(candP[1])<0
+      &&(SOC_ALSO[candP[0]]||[]).indexOf(p2[1])<0
+      &&wrongsP.indexOf(candP[0])<0)wrongsP.push(candP[0]);
+  }
+  for(var pj2=1;pj2<SOC_PLACES.length&&wrongsP.length<3;pj2++){
+   var candP2=SOC_PLACES[(s[1]+pj2)%SOC_PLACES.length];
+   if(candP2[0]!==p2[0]&&alsoP.indexOf(candP2[1])<0
+      &&(SOC_ALSO[candP2[0]]||[]).indexOf(p2[1])<0
+      &&wrongsP.indexOf(candP2[0])<0)wrongsP.push(candP2[0]);
+  }
   return genChoice("社區家鄉","🏘️ 社區家鄉","想"+p2[1]+"，要去哪裡？",p2[0],
-   pickWrongs(SOC_PLACES,s[1]%SOC_PLACES.length,0,3,3),
-   p2[0]+"是"+p2[1]+"的地方。",rand,{pic:p2[2]});
+   wrongsP,p2[0]+"是"+p2[1]+"的地方。",rand,{pic:"🗺️"});
  }
  if(s[0]===7){
   var f2=SOC_FEST[s[1]%SOC_FEST.length];
   return genChoice("節慶","🎉 節慶","「"+f2[1]+"」是哪一個節日的習俗？",f2[0],
    pickWrongs(SOC_FEST,s[1]%SOC_FEST.length,0,3,3),
-   f2[0]+"的習俗是"+f2[1]+"。",rand,{pic:f2[2]});
+   f2[0]+"的習俗是"+f2[1]+"。",rand,{pic:"🎉"});
  }
  var safe=[["過馬路前要先做什麼？","停下來左右看，確認沒有車再走",
    ["趁沒車趕快跑過去","低頭看手機走過去","跟著別人走，不用看車"]],
@@ -2836,7 +2883,7 @@ function genHealth(seed,tier){
   var f3=HEALTH_FOODS[s[1]%HEALTH_FOODS.length];
   return genChoice("飲食","🍎 飲食","哪一種食物可以"+f3[1]+"？",f3[0],
    healthFoodWrongs(s[1]%HEALTH_FOODS.length,0),
-   f3[0]+"可以"+f3[1]+"。",rand,{pic:f3[2]});
+   f3[0]+"可以"+f3[1]+"。",rand,{pic:"🥗"});
  }
  if(s[0]===6){
   var body2=[["眼睛","看東西"],["耳朵","聽聲音"],["鼻子","聞味道"],["嘴巴","吃東西和說話"],
@@ -2847,13 +2894,22 @@ function genHealth(seed,tier){
   return genChoice("身體","🧍 身體","身體哪一個部位負責"+b2[1]+"？",b2[0],
    pickWrongs(body2,s[1]%body2.length,0,3,3),b2[0]+"的功用是"+b2[1]+"。",rand);
  }
- var sports=[["跑步","🏃"],["游泳","🏊"],["跳繩","🪢"],["打籃球","🏀"],["騎腳踏車","🚴"],["踢足球","⚽"],
-  ["打羽球","🏸"],["溜冰","⛸️"],["爬山","🥾"],["跳舞","💃"],["打桌球","🏓"],["體操","🤸"]];
+ var sports=[
+  ["跑步","🏃","先做暖身操，穿合腳的運動鞋",["吃飽飯馬上全力衝刺","邊跑邊閉著眼睛","穿拖鞋在濕滑地面跑"]],
+  ["游泳","🏊","有大人陪同，不在池邊奔跑",["自己偷偷去深水區","下水前不暖身直接跳水","在池邊推同學玩"]],
+  ["跳繩","🪢","找空曠的地方，避免打到同學",["在狹窄走廊用力甩繩","邊跳繩邊吃糖果","不用暖身直接跳一千下"]],
+  ["打籃球","🏀","注意傳球安全，遵守比賽規則",["生氣時用力把球砸向同學","在馬路中間運球","流汗後完全不喝水"]],
+  ["騎腳踏車","🚴","戴安全帽，出發前檢查煞車",["在車多的快車道逆向騎","雙手放開把手騎","煞車壞了照樣騎下坡"]],
+  ["踢足球","⚽","主要用腳控球，不惡意踢人",["全程用手抱球跑","在教室裡用力踢球","穿皮鞋上場踢球"]],
+  ["打羽球","🏸","揮拍前注意隊友位置，避免撞到",["拿球拍當劍互打","在樓梯口打球","打完球立刻猛灌冰水"]],
+  ["溜冰","⛸️","戴好護具和安全帽，在安全場地溜",["在車子多的馬路上溜","不穿護具直接衝下斜坡","邊溜冰邊低頭看手機"]],
+  ["爬山","🥾","跟著大人走步道，補充水分",["自己跑離步道去探險","穿拖鞋走濕滑山路","把垃圾丟在樹叢裡"]],
+  ["跳舞","💃","先伸展關節，動作循序漸進",["不暖身直接做高難度翻滾","在堆滿雜物的角落跳","覺得頭暈還硬撐不說"]],
+  ["打桌球","🏓","眼睛專注看球，保持良好站姿",["把球桌當床爬上去","拿球拍敲打桌面","邊打球邊推擠旁邊的人"]],
+  ["體操","🤸","在軟墊上練習，聽從老師指導",["在硬水泥地上自己練翻跟斗","同學練習時從旁邊衝過去","覺得痛還硬做不告訴老師"]]];
  var sp=sports[s[1]%sports.length];
- return genChoice("運動","🏃 運動",sp[0]+"對身體有什麼好處？",
-  "讓身體強壯、心情變好",
-  ["只會讓肌肉痠痛","運動越多越不用睡覺","只對大人有幫助"],
-  "運動可以讓身體強壯、心情變好，"+sp[0]+"也一樣。",rand,{pic:sp[1]});
+ return genChoice("運動","🏃 運動",sp[0]+"時，哪一個做法最安全正確？",
+  sp[2],sp[3],sp[0]+"時要"+sp[2]+"，才能健康又安全。",rand,{pic:sp[1]});
 }
 var ART_MIX=[["紅色","黃色","橘色"],["藍色","黃色","綠色"],["紅色","藍色","紫色"],
  ["紅色","白色","粉紅色"],["黑色","白色","灰色"],["藍色","白色","淺藍色"]];
@@ -2886,9 +2942,9 @@ function genArt(seed,tier){
  if(s[0]===6){
   var ins2=ART_INST[s[1]%ART_INST.length];
   var otherWay=ART_INST.filter(function(x){return x[2]!==ins2[2]});
+  var wrongsArt=shuffledWith(otherWay,rand).slice(0,3).map(function(x){return x[0]});
   return genChoice("音樂","🎵 音樂","哪一個樂器是"+ins2[2]+"演奏的？",ins2[0],
-   pickWrongs(otherWay,0,0,3,3),
-   ins2[0]+"是"+ins2[2]+"演奏的。",rand,{pic:ins2[1]});
+   wrongsArt,ins2[0]+"是"+ins2[2]+"演奏的。",rand,{pic:"🎵"});
  }
  if(s[0]===2){
   var n=2+(s[1]%4),seq=[],i;
@@ -2897,8 +2953,8 @@ function genArt(seed,tier){
   for(i=0;i<8;i++)seq.push(i%n===0?mark[0]:mark[1]);
   return genChoice("音樂","🎵 音樂・節奏",
    "節奏是 "+seq.join(" ")+"，"+mark[0]+" 出現在每幾拍？",
-   "每 "+n+" 拍拍一次手",
-   ["每 "+(n+1)+" 拍拍一次手","每一拍都拍手","完全不用拍手"],
+   "每 "+n+" 拍出現一次",
+   ["每 "+(n+1)+" 拍出現一次","每一拍都出現","完全沒有出現"],
    "看節奏圖，"+mark[0]+" 每 "+n+" 拍出現一次。",rand,{pic:"🎵"});
  }
  var craft=[["畫畫前先想一想，要畫什麼？","先想主題，再開始畫",["先塗滿背景再想主題","先畫小細節，最後才想主題","先把紙折成小塊再畫"]],
@@ -2946,7 +3002,7 @@ function genLife(seed,tier){
  if(s[0]===4){
   return genChoice("生活","🌈 生活","想要「"+sc[1]+"」，可以怎麼做？",sc[0],
    pickWrongs(LIFE_SCENES,s[1]%LIFE_SCENES.length,0,3,3),
-   sc[0]+"，"+sc[1]+"。",rand,{pic:sc[2]});
+   sc[0]+"，"+sc[1]+"。",rand,{pic:"🌈"});
  }
  if(s[0]===1){
   var polite=[["早上遇到老師，要說什麼？","老師早安",["老師好久不見","點點頭就走過去","等老師先說早安"]],
@@ -3244,7 +3300,7 @@ function genPassage(seed,tier){
  if(s[3]===0){
   q="這篇短文主要在說什麼？";
   correct=name+" 和"+pet[1]+"是好朋友";
-  wrongs=[name+" 喜歡去學校",pet[1]+"喜歡吃"+food[1],name+" 每天很早起床"];
+  wrongs=[pet[1]+"每天自己搭公車去上學",name+" 不喜歡照顧"+pet[1],name+" 每天晚上去海邊游泳"];
   explain="整篇都在說 "+name+" 照顧"+pet[1]+"、一起玩，他們是好朋友。";
  }else{
   q="放學後，"+name+" 帶"+pet[1]+"去哪裡玩？";
@@ -3455,7 +3511,8 @@ function nextGenQuestion(famId,ctx,tier){
   if(isDoneQid(q.qid)||practiceDone[q.qid]||practiceCk[hash]
    ||ctx.used[q.qid]||ctx.usedCk[ck]
    ||reviewEntryOf(q.qid)||conquered[hash]
-   ||BANK_CK[ck]||priors[0][ck]||priors[1][ck]||priors[2][ck])
+   ||BANK_CK[ck]||priors[0][ck]||priors[1][ck]||priors[2][ck]
+   ||(famId==="local-gen"&&q.sayTw&&LOCAL_BANK_WORDS[q.sayTw+"|"+(q.twShowRoman?"m":"s")]))
    continue;
   if(ctx.practice)practiceGen[key]=(practiceGen[key]||0)+tries+1;
   else{
@@ -5023,17 +5080,30 @@ function listenFallback(revealText){
   var q=cur.questions[cur.qi];if(!q||(!q.say&&!q.sayTw))return;
   var el=$("soundFallback");if(!el)return;
   if(q.sayTw){
+   var twBox=$("twRomanBox"),sRow=$("soundRow");
    if(hasTwVoice()){
     el.innerHTML="🔇 聽不到台語發音嗎？請爸爸檢查 iPad 音量和靜音（旁邊開關或控制中心），再按一次「聽台語發音」喔！";
+    el.classList.remove("hidden");
+    var tb=$("sayBtn");if(tb)tb.classList.add("nudge");
    }else if(!twVoiceKnownMissing()){
     el.innerHTML="🗣️ 台語聲音還在準備，請爸爸先唸給你聽，唸完再選答案喔！";
-   }else if(q.twShowRoman){
-    el.innerHTML="🔇 這台裝置沒有台語語音，請爸爸唸給你聽。台羅拼音：<b>"+q.twRoman+"</b><br>爸爸唸完再選答案，不會卡住喔！";
+    el.classList.remove("hidden");
    }else{
-    el.innerHTML="🔇 這台裝置沒有台語語音，請爸爸唸選項給你聽，再選正確的說法喔！";
+    /* 已確認無台語語音：同步更新題卡並收合無效的台語發音鈕 */
+    if(sRow)sRow.classList.add("hidden");
+    if(twBox){
+     twBox.innerHTML=q.twShowRoman
+      ?("🔇 這台裝置沒有台語語音，請爸爸唸給你聽・台羅拼音：<b>"+q.twRoman+"</b><span>爸爸照台羅拼音唸，唸完再選答案喔</span>")
+      :("🔇 這台裝置沒有台語語音，請爸爸唸選項給你聽<span>爸爸唸完選項，再選正確的說法喔</span>");
+     el.classList.add("hidden");
+    }else{
+     el.innerHTML=q.twShowRoman
+      ?("🔇 這台裝置沒有台語語音，請爸爸唸給你聽。台羅拼音：<b>"+q.twRoman+"</b><br>爸爸唸完再選答案，不會卡住喔！")
+      :("🔇 這台裝置沒有台語語音，請爸爸唸選項給你聽，再選正確的說法喔！");
+     el.classList.remove("hidden");
+    }
+    var qb=$("quizBubble");if(qb)qb.textContent="這台裝置沒有台語語音，請爸爸唸給你聽！🗣️";
    }
-   el.classList.remove("hidden");
-   var tb=$("sayBtn");if(tb)tb.classList.add("nudge");
    return;
   }
   if(!(q.type.indexOf("listen")===0||q.type==="number"||q.type==="write-dict"))return;
@@ -5347,8 +5417,9 @@ function renderHUD(){
  if(cur&&cur.combo>=2){comboEl.textContent="🔥 連對 "+cur.combo;comboEl.classList.remove("hidden")}
  else comboEl.classList.add("hidden");
  var xp=totalXP+(cur&&!cur.practice?cur.score100SoFar():0);
+ var lvNum=Math.floor(xp/100)+1;
  $("xpfill").style.width=(xp%100)+"%";
- $("xplabel").textContent="XP "+xp+(cur?((cur.practice?"・🌱 練習模式（不計分）":"")+(cur.mode==="adventure"?"・全科冒險中":("・"+(cur.subject?SUBJECTS[cur.subject].label:"英文")+"第 "+(cur.levelIdx+1)+" 關"))):"");
+ $("xplabel").textContent="LV."+lvNum+"・XP "+xp+(cur?((cur.practice?"・🌱 練習模式（不計分）":"")+(cur.mode==="adventure"?"・全科冒險中":("・"+(cur.subject?SUBJECTS[cur.subject].label:"英文")+"第 "+(cur.levelIdx+1)+" 關"))):"");
  renderHotbar(cur?Math.min(8,cur.qi):0);
 }
 function show(id){stopAllSpeech();
@@ -5631,12 +5702,15 @@ function startQuiz(i,practice){
  cur={levelIdx:i,practice:true,startedDateStr:taipeiTodayStr(),startedAtUtc:Date.now(),questions:buildQuestions(LEVELS[i],i,{diff:diffOf("en"),plays:SAVE.adventure?SAVE.adventure.plays:0,practice:true}),qi:0,points:0,gems:0,right:0,startedAt:Date.now(),elapsedSec:0,diffState:{},diffFlags:{},
   hearts:10,tries:0,combo:0,maxCombo:0,firstRight:0,missed:[],missedKeys:{},reviewLabels:[],
   typed:"",typeTries:0,copyMode:false,typeLocked:false,hintLevel:0,checkedTyped:"",
-  skill:{listen:{right:0,total:3},speak:{done:0,total:2},read:{right:0,total:4},write:{right:0,total:3}},
+  skill:blankSkills(),
   newReview:[],preMistakes:{}};
  if(!cur.questions.length){cur=null;show("screen-home");renderMap();return;}
  cur.questions.forEach(function(q){
   q.subject="en";q.levelIdx=i;
   if(q.reviewEntry&&q.reviewEntry.level==null)q.reviewEntry.level=i;
+  if(q.type==="review-slot")return;
+  if(q.skill==="speak")cur.skill.speak.total++;
+  else if(q.scored&&cur.skill[q.skill])cur.skill[q.skill].total++;
  });
  SAVE.mistakes.forEach(function(m){cur.preMistakes[m.en]=true;});
  cur.score100SoFar=function(){return this.points};
@@ -6196,8 +6270,9 @@ function completeSpeak(q){
  scheduleNext(1500);
 }
 document.addEventListener("keydown",function(e){
- /* never swallow browser shortcuts (Ctrl/Cmd/Alt+key) as typing */
+ /* never swallow browser shortcuts (Ctrl/Cmd/Alt+key) as typing, nor bleed through open modals */
  if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(document.body.classList.contains("modal-open"))return;
  if(!cur||$("screen-quiz").classList.contains("hidden"))return;
  var q=cur.questions[cur.qi];if(!q||!isWrite(q))return;
  if(/^[a-zA-Z]$/.test(e.key))typeKey(e.key.toLowerCase(),q);
@@ -6302,17 +6377,17 @@ function renderQuestion(){
  }
  if(q.sayTw){
   if(hasTwVoice()){
-   html+='<div class="tw-roman">🗣️ 台語發音'
+   html+='<div class="tw-roman" id="twRomanBox">🗣️ 台語發音'
     +'<span>👂 先聽台語發音，再選答案；可以重播，烏龜鈕慢慢唸</span></div>';
   }else if(!twVoiceKnownMissing()){
-   html+='<div class="tw-roman">🗣️ 台語聲音還在準備'
+   html+='<div class="tw-roman" id="twRomanBox">🗣️ 台語聲音還在準備'
     +'<span>請爸爸先唸給你聽，唸完再選答案喔</span></div>';
   }else if(q.twShowRoman){
-   html+='<div class="tw-roman">🔇 這台裝置沒有台語語音，請爸爸唸給你聽'
+   html+='<div class="tw-roman" id="twRomanBox">🔇 這台裝置沒有台語語音，請爸爸唸給你聽'
     +'・台羅拼音：<b>'+q.twRoman+'</b>'
     +'<span>爸爸照台羅拼音唸，唸完再選答案喔</span></div>';
   }else{
-   html+='<div class="tw-roman">🔇 這台裝置沒有台語語音，請爸爸唸選項給你聽'
+   html+='<div class="tw-roman" id="twRomanBox">🔇 這台裝置沒有台語語音，請爸爸唸選項給你聽'
     +'<span>爸爸唸完選項，再選正確的說法喔</span></div>';
   }
  }
@@ -6320,7 +6395,7 @@ function renderQuestion(){
     and keep only the 請爸爸唸 guidance above */
  if((q.sayTw&&!twVoiceKnownMissing())
     ||(!q.sayTw&&q.say&&!q.hideAudio&&q.type!=="speak-pic")){
-  html+='<div class="soundrow"><button class="sbtn" id="sayBtn">'
+  html+='<div class="soundrow" id="soundRow"><button class="sbtn" id="sayBtn">'
    +(q.sayTw?'🔊 聽台語發音':'🔊 聽發音')+'</button>'
    +'<button class="sbtn slow" id="slowBtn">'
    +(q.sayTw?'🐢 台語慢慢唸':'🐢 超慢速聽')+'</button></div>';
@@ -6426,7 +6501,7 @@ function adaptRemaining(key,dir){
  if(dir<0)cur.diffFlags[key+"Dropped"]=true;
  else cur.diffFlags[key+"Raised"]=true;
  var ctx=newCtx(cur.practice);
- cur.questions.forEach(function(q){if(q&&q.qid)ctx.used[q.qid]=1;});
+ cur.questions.forEach(function(q){if(q&&q.qid)ctx.used[q.qid]=1;if(q)ctx.usedCk[contentKey(q)]=1;});
  for(var i=cur.qi+1;i<cur.questions.length;i++){
   var q=cur.questions[i];
   if(!q||q.subject!==key||q.fromReviewKey)continue;
@@ -7548,7 +7623,7 @@ function decodeProgressMatch(m){
    var extraByTag={8:"sci",9:"soc",10:"health",11:"art",12:"life",13:"local"};
    var q7Count=r(6);
    if(q7Count>60)throw new Error("queue7");
-   var seenQ7={};
+   var seenQ7={},q7Slots=[];
    adventureReview=[];
    for(var qi7=0;qi7<q7Count;qi7++){
     var wins=r(2),tag=r(4),entry=null;
@@ -7596,7 +7671,8 @@ function decodeProgressMatch(m){
     if(entry.qid&&!seenQ7[entry.qid]&&!qhist.done[entry.qid]){
      seenQ7[entry.qid]=true;
      adventureReview.push(entry);
-    }
+     q7Slots.push(entry);
+    }else q7Slots.push(null);
    }
   }
   /* tail (newer YR7 codes): learned school-theme words outside
@@ -7615,11 +7691,12 @@ function decodeProgressMatch(m){
     qhist.done["gen:"+GEN_FAMILIES[tfam].id+":"+ttier+":"+tseed]=1;
    }
    var atCount=r(6);
-   if(atCount!==adventureReview.length)throw new Error("queueAt");
+   if(atCount!==q7Slots.length)throw new Error("queueAt");
    for(var ai2=0;ai2<atCount;ai2++){
     var atMin=r(25);
-    if(atMin)adventureReview[ai2].at=atMin*60000;
+    if(atMin&&q7Slots[ai2])q7Slots[ai2].at=atMin*60000;
    }
+   adventureReview=adventureReview.filter(function(x){return x.qid&&!qhist.done[x.qid]});
   }
   if(totalBits-pos>=8)return decodeFail("備份碼後面多了不完整的內容，可能貼到兩串混在一起，或沒有複製完整");   /* trailing garbage / truncation guard */
   var skills={listen:{right:nums[0],total:nums[1]},speak:{done:nums[2],total:nums[3]},
@@ -8208,7 +8285,8 @@ $("syncConfirmNo").addEventListener("click",function(){
 document.addEventListener("keydown",function(e){
  if(e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key!=="Escape")return;
- if(!$("syncConfirmModal").classList.contains("hidden"))$("syncConfirmNo").click();
+ if(!$("confirmModal").classList.contains("hidden"))$("confirmNo").click();
+ else if(!$("syncConfirmModal").classList.contains("hidden"))$("syncConfirmNo").click();
  else if(!$("syncModal").classList.contains("hidden"))closeSync();
  else if(!$("resetModal").classList.contains("hidden"))$("resetNo").click();
 });
