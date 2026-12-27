@@ -7842,15 +7842,22 @@ function progressSummary(save){
    日期都隨基準一起帶入。之後卡寶收到成績，把新備份碼換進
    BASELINE_CODE 再發布，孩子點同一個連結就接上進度，不用貼碼、
    不用帶參數。重置進度也只回到這個基準，不會變成 0。
-   目前基準：2026-12-25 93 分（累積冒險 3 場、💎 694、經驗星 8、
-   已學 12 字 cat/dog/red/blue/yellow/green/bird/fish/orange/purple/
-   rabbit/frog、完成日期 2026-12-25）。每天自動換場：12/25 當天
-   已完成、只剩練習，12/26 起打開同一個連結自動是新的一場計分
-   冒險，教學下一組未學單字 pink/brown/pig/duck，不重覆已學 12 字。 */
+   目前基準：2026-12-26 77 分（累積冒險 4 場、💎 881、經驗星 10、
+   已學 16 字 cat/dog/red/blue/yellow/green/bird/fish/orange/purple/
+   rabbit/frog/pink/brown/pig/duck、最佳 93 分、完成日期
+   2026-12-26）。12/26 成績以一鍵短版傳回、未附備份碼，所以
+   BASELINE_CODE 仍是 12/25 的備份碼（帶題目不重覆紀錄與複習
+   佇列），12/26 的累積數字與新學 4 字用下方 BASELINE_MARKERS
+   與 BASELINE_LEARNED_EXTRA 補上，合併時取較高、永不倒退；裝置
+   上若有 12/26 完整存檔，仍以裝置的較高進度為準。每天自動換場：
+   12/26 當天已完成、只剩練習，12/27 起打開同一個連結自動是新
+   的一場計分冒險，教學下一組未學單字，不重覆已學 16 字。 */
 var BASELINE_CODE="YR8-BISl-SlghAAKFbAQACHfgAAAAeDEABQCCcQAMADAAwAMAFABgAIADTydryCDAAYPAD0qHa7QgwAkDwA8ADugAwAMACAAwAGABgAYAGABgAYAGABgmZKKZ0QiiIVQQIAABQF2IIAEKIEADQfgAANgAAOAAcgA8ABAhQAGAwBAFCMAII8AAgKAAv8A_wDfAAAY_wCMABwBWSrgFmI7YAE6PAAC8lOOuSnHfJTj3kpx9yU5BFSj";
-/* YR8 備份碼已完整帶已學 12 字（含學校顏色字），不用再手補 */
-var BASELINE_LEARNED_EXTRA=[];
-var BASELINE_LAST_PLAY_DATE="2026-12-25";
+/* 12/26 新學的 4 字（備份碼是 12/25 的、還沒有這 4 字，手補） */
+var BASELINE_LEARNED_EXTRA=["pink","brown","pig","duck"];
+/* 12/26 一鍵短版傳回的累積數字（只取較高、不倒退） */
+var BASELINE_MARKERS={gems:881,stars:10,plays:4,best:93};
+var BASELINE_LAST_PLAY_DATE="2026-12-26";
 var baselineDecodeError="";
 function applyBaselineProgress(){
  var inc=null;
@@ -7862,6 +7869,13 @@ function applyBaselineProgress(){
  baselineDecodeError="";
  BASELINE_LEARNED_EXTRA.forEach(function(en){
   if(inc.learned.indexOf(en)<0)inc.learned.push(en)});
+ if(typeof BASELINE_MARKERS!=="undefined"&&BASELINE_MARKERS){
+  inc.gems=Math.max(inc.gems||0,BASELINE_MARKERS.gems||0);
+  inc.stars=Math.max(inc.stars||0,BASELINE_MARKERS.stars||0);
+  if(!inc.adventure)inc.adventure={plays:0,best:0};
+  inc.adventure.plays=Math.max(inc.adventure.plays||0,BASELINE_MARKERS.plays||0);
+  inc.adventure.best=Math.max(inc.adventure.best||0,BASELINE_MARKERS.best||0);
+ }
  inc.lastPlayDate=BASELINE_LAST_PLAY_DATE;
  inc.lastPlayAtUtc=Date.parse(BASELINE_LAST_PLAY_DATE+"T23:59:59+08:00");
  /* baseline entries carry no outcome stamps; they reflect play up to
