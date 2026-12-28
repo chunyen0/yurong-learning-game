@@ -7842,22 +7842,25 @@ function progressSummary(save){
    日期都隨基準一起帶入。之後卡寶收到成績，把新備份碼換進
    BASELINE_CODE 再發布，孩子點同一個連結就接上進度，不用貼碼、
    不用帶參數。重置進度也只回到這個基準，不會變成 0。
-   目前基準：2026-12-26 77 分（累積冒險 4 場、💎 881、經驗星 10、
-   已學 16 字 cat/dog/red/blue/yellow/green/bird/fish/orange/purple/
-   rabbit/frog/pink/brown/pig/duck、最佳 93 分、完成日期
-   2026-12-26）。12/26 成績以一鍵短版傳回、未附備份碼，所以
-   BASELINE_CODE 仍是 12/25 的備份碼（帶題目不重覆紀錄與複習
-   佇列），12/26 的累積數字與新學 4 字用下方 BASELINE_MARKERS
-   與 BASELINE_LEARNED_EXTRA 補上，合併時取較高、永不倒退；裝置
-   上若有 12/26 完整存檔，仍以裝置的較高進度為準。每天自動換場：
-   12/26 當天已完成、只剩練習，12/27 起打開同一個連結自動是新
-   的一場計分冒險，教學下一組未學單字，不重覆已學 16 字。 */
+   目前基準：2026-12-27 80 分（累積冒險 5 場、💎 1081、經驗星 12、
+   已學 20 字 cat/dog/red/blue/yellow/green/bird/fish/orange/purple/
+   rabbit/frog/pink/brown/pig/duck/black/white/apple/banana、最佳
+   93 分、完成日期 2026-12-27）。12/26、12/27 成績以一鍵短版傳回、
+   未附備份碼，所以 BASELINE_CODE 仍是 12/25 的備份碼（帶題目不重覆
+   紀錄與複習佇列），12/26 與 12/27 的累積數字與新學 8 字用下方
+   BASELINE_MARKERS 與 BASELINE_LEARNED_EXTRA 補上，合併時取較高、
+   永不倒退；裝置上若有 12/27 完整存檔，仍以裝置的較高進度為準
+   （含當天錯題複習佇列）。每天自動換場：12/27 當天已完成、只剩
+   練習，12/28 起打開同一個連結自動是新的一場計分冒險，教學下一組
+   未學單字，不重覆已學 20 字。強度分析（最近 3 場 80、77、93）：
+   未連續 2 場 ≥90%，12/28 維持強度、23 題不加量，數學為 12/27
+   弱項（3/5），錯題自動混入複習加強。 */
 var BASELINE_CODE="YR8-BISl-SlghAAKFbAQACHfgAAAAeDEABQCCcQAMADAAwAMAFABgAIADTydryCDAAYPAD0qHa7QgwAkDwA8ADugAwAMACAAwAGABgAYAGABgAYAGABgmZKKZ0QiiIVQQIAABQF2IIAEKIEADQfgAANgAAOAAcgA8ABAhQAGAwBAFCMAII8AAgKAAv8A_wDfAAAY_wCMABwBWSrgFmI7YAE6PAAC8lOOuSnHfJTj3kpx9yU5BFSj";
-/* 12/26 新學的 4 字（備份碼是 12/25 的、還沒有這 4 字，手補） */
-var BASELINE_LEARNED_EXTRA=["pink","brown","pig","duck"];
-/* 12/26 一鍵短版傳回的累積數字（只取較高、不倒退） */
-var BASELINE_MARKERS={gems:881,stars:10,plays:4,best:93};
-var BASELINE_LAST_PLAY_DATE="2026-12-26";
+/* 12/26、12/27 新學的 8 字（備份碼是 12/25 的、還沒有這 8 字，手補） */
+var BASELINE_LEARNED_EXTRA=["pink","brown","pig","duck","black","white","apple","banana"];
+/* 12/27 一鍵短版傳回的累積數字（只取較高、不倒退） */
+var BASELINE_MARKERS={gems:1081,stars:12,plays:5,best:93};
+var BASELINE_LAST_PLAY_DATE="2026-12-27";
 var baselineDecodeError="";
 function applyBaselineProgress(){
  var inc=null;
