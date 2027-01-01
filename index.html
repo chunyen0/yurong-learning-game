@@ -7842,25 +7842,27 @@ function progressSummary(save){
    日期都隨基準一起帶入。之後卡寶收到成績，把新備份碼換進
    BASELINE_CODE 再發布，孩子點同一個連結就接上進度，不用貼碼、
    不用帶參數。重置進度也只回到這個基準，不會變成 0。
-   目前基準：2026-12-29 86 分（累積冒險 7 場、💎 1493、經驗星 16、
-   已學 25 字 cat/dog/red/blue/yellow/green/bird/fish/orange/purple/
+   目前基準：2027-01-01 68 分（國5/5 英3/4 數2/5 自2/2 社2/2 健1/1
+   藝1/1 綜1/1 本土台語0/1；累積冒險 8 場、💎 1656、經驗星 17、
+   已學 27 字 cat/dog/red/blue/yellow/green/bird/fish/orange/purple/
    rabbit/frog/pink/brown/pig/duck/black/white/apple/banana/gray/
-   bread/milk/egg/cake、最佳 93 分、完成日期 2026-12-29）。12/26、12/27、
-   12/28、12/29 成績以一鍵短版傳回、未附備份碼，所以 BASELINE_CODE 仍是
-   12/25 的備份碼（帶題目不重覆紀錄與複習佇列），之後的累積數字與
-   新學字用下方 BASELINE_MARKERS 與 BASELINE_LEARNED_EXTRA 補上，
-   合併時取較高、永不倒退；裝置上若有 12/28 完整存檔，仍以裝置的
-   較高進度為準（含當天錯題複習佇列）。每天自動換場：12/28 當天
-   已完成、只剩練習，12/29 起打開同一個連結自動是新的一場計分冒險，
-   教學下一組未學單字，不重覆已學 23 字。強度分析（最近 3 場
-   77、80、77）：未連續 2 場 ≥90%，12/29 維持強度、23 題不加量，
-   英文寫為 12/28 弱項（0/1），加強英文打字複習、錯題自動混入。 */
+   bread/milk/egg/cake/cheese/rice、最佳 93 分、完成日期 2027-01-01；
+   12/30、12/31 為休息日未玩）。12/26～1/1 成績以一鍵短版傳回、未附
+   備份碼，所以 BASELINE_CODE 仍是 12/25 的備份碼（帶題目不重覆紀錄
+   與複習佇列），之後的累積數字與新學字用下方 BASELINE_MARKERS 與
+   BASELINE_LEARNED_EXTRA 補上，合併時取較高、永不倒退；裝置上若有
+   較完整存檔，仍以裝置的較高進度為準（含錯題複習佇列）。每天自動
+   換場：1/1 當天已完成、只剩練習，1/2 起打開同一個連結自動是新的
+   一場計分冒險，教學下一組未學單字。強度分析（最近 3 場 77、86、
+   68）：明天維持整體強度、23 題不加量；數學 2/5 與本土台語 0/1 為
+   弱項，依單科減弱規則數學降一級多提示、本土台語加強複習，錯題
+   自動混入。 */
 var BASELINE_CODE="YR8-BISl-SlghAAKFbAQACHfgAAAAeDEABQCCcQAMADAAwAMAFABgAIADTydryCDAAYPAD0qHa7QgwAkDwA8ADugAwAMACAAwAGABgAYAGABgAYAGABgmZKKZ0QiiIVQQIAABQF2IIAEKIEADQfgAANgAAOAAcgA8ABAhQAGAwBAFCMAII8AAgKAAv8A_wDfAAAY_wCMABwBWSrgFmI7YAE6PAAC8lOOuSnHfJTj3kpx9yU5BFSj";
-/* 12/26～12/29 新學的字（備份碼是 12/25 的、還沒有這些字，手補；red 已在備份碼內） */
-var BASELINE_LEARNED_EXTRA=["pink","brown","pig","duck","black","white","apple","banana","gray","bread","milk","egg","cake"];
-/* 12/29 一鍵短版傳回的累積數字（只取較高、不倒退） */
-var BASELINE_MARKERS={gems:1493,stars:16,plays:7,best:93};
-var BASELINE_LAST_PLAY_DATE="2026-12-29";
+/* 12/26～1/1 新學的字（備份碼是 12/25 的、還沒有這些字，手補；red 已在備份碼內；1/1 新學 cheese、rice） */
+var BASELINE_LEARNED_EXTRA=["pink","brown","pig","duck","black","white","apple","banana","gray","bread","milk","egg","cake","cheese","rice"];
+/* 1/1 一鍵短版傳回的累積數字（只取較高、不倒退） */
+var BASELINE_MARKERS={gems:1656,stars:17,plays:8,best:93};
+var BASELINE_LAST_PLAY_DATE="2027-01-01";
 var baselineDecodeError="";
 function applyBaselineProgress(){
  var inc=null;
